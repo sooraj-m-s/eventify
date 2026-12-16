@@ -20,6 +20,12 @@ const PaymentWrapper = ({ bookingId, onPaymentSuccess, onPaymentError }) => {
         setLoading(true)
         const data = await createPaymentIntent(bookingId, customerName)
 
+        // Retrying a booking that Stripe says is already paid: nothing to charge.
+        if (data.alreadyPaid) {
+          onPaymentSuccess?.()
+          return
+        }
+
         if (!stripePromise) {
           stripePromise = loadStripe(data.publishableKey)
         }

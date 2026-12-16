@@ -30,25 +30,44 @@ const PaymentPage = () => {
       } else if (redirectStatus === "failed") {
         setPaymentStatus("failed")
       } else {
-        checkPaymentStatusFromAPI(paymentIntent)
+        return pollBookingPaymentStatus()
       }
     }
   }, [paymentIntent, redirectStatus])
 
-  const checkPaymentStatusFromAPI = async (paymentIntentId) => {
-    try {
-      const response = await axiosInstance.get(`/payments/check_status/?payment_intent=${paymentIntentId}`)
+  const pollBookingPaymentStatus = () => {
+    let cancelled = false
+    let timeoutId = null
+    let attempts = 0
+    const MAX_ATTEMPTS = 30
 
-      if (response.data.status === "completed" || response.data.status === "succeeded") {
-        setPaymentStatus("success")
-      } else if (response.data.status === "failed") {
-        setPaymentStatus("failed")
-      } else {
-        setTimeout(() => checkPaymentStatusFromAPI(paymentIntentId), 2000)
+    const check = async () => {
+      if (cancelled) return
+      attempts += 1
+      try {
+        const { status } = await getPaymentStatus(bookingId)
+        if (cancelled) return
+
+        if (status === "confirmed") {
+          setPaymentStatus("success")
+          return
+        }
+        if (status === "failed" || status === "cancelled") {
+          setPaymentStatus("failed")
+          return
+        }
+      } catch (error) {
+        console.error("Error checking payment status:", error)
       }
-    } catch (error) {
-      console.error("Error checking payment status:", error)
-      setPaymentStatus("failed")
+      if (attempts < MAX_ATTEMPTS) {
+        timeoutId = setTimeout(check, 2000)
+      }
+    }
+
+    check()
+    return () => {
+      cancelled = true
+      clearTimeout(timeoutId)
     }
   }
 
@@ -58,7 +77,7 @@ const PaymentPage = () => {
         setLoading(true)
         const paymentStatus = await getPaymentStatus(bookingId)
 
-        if (paymentStatus.status === "completed") {
+        if (paymentStatus.status === "confirmed") {
           toast.success("Payment already completed for this booking")
           setPaymentStatus("success")
           setShowConfirmation(true)

@@ -1,5 +1,6 @@
-import { X, Calendar, Clock, MapPin, FileText, Loader, MessageSquare, Star, Edit2 } from "lucide-react"
+import { X, Calendar, Clock, MapPin, FileText, Loader, MessageSquare, Star, Edit2, CreditCard } from "lucide-react"
 import { useState, useEffect, useMemo } from "react"
+import { useNavigate } from "react-router-dom"
 import CancellationConfirmationModal from "./CancellationConfirmationModal"
 import { toast } from "sonner"
 import ChatModal from "@/components/ChatModal"
@@ -27,6 +28,9 @@ const UserBookingDetailsModal = ({
   const [reviewRating, setReviewRating] = useState(5)
   const [isLoadingReview, setIsLoadingReview] = useState(false)
   const [isSubmittingReview, setIsSubmittingReview] = useState(false)
+  const navigate = useNavigate()
+  const canRetryPayment =
+    ["pending", "failed"].includes(booking.payment_status) && !booking.is_booking_cancelled
   const otheruser = useMemo(() => ({
     full_name: booking.event.organizer_name,
     profile_image: booking.event.organizer_image
@@ -413,6 +417,23 @@ const UserBookingDetailsModal = ({
 
               {/* Actions */}
               <div className="mt-6 space-y-4">
+                {canRetryPayment && (
+                  <div>
+                    <button
+                      onClick={() => navigate(`/payment/${booking.booking_id}`)}
+                      className="w-full py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 flex items-center justify-center"
+                    >
+                      <CreditCard className="h-4 w-4 mr-2" />
+                      Retry Payment
+                    </button>
+                    <p className="mt-2 text-xs text-gray-500 text-center">
+                      {booking.payment_status === "failed"
+                        ? "Your last payment attempt failed. You can try again with the same or a different card."
+                        : "Payment not received yet. If you've already paid, this will confirm your booking without charging again."}
+                    </p>
+                  </div>
+                )}
+
                 {isBookingCancellable(booking) ? (
                   <button
                     onClick={handleCancelClick}

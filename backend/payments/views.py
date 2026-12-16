@@ -28,20 +28,30 @@ class CreatePaymentIntentView(APIView):
                 logger.error(f"Booking not found or does not belong to this user: {booking_id}")
                 return Response({'error': 'Booking not found or does not belong to this user'}, status=status.HTTP_404_NOT_FOUND)
             
+            if booking.is_booking_cancelled or booking.payment_status in ('cancelled', 'refunded'):
+                return Response({'error': 'This booking has been cancelled'}, status=status.HTTP_400_BAD_REQUEST)
+
+            if booking.payment_status == 'confirmed':
+                return Response({'error': 'Payment already processed for this booking'}, status=status.HTTP_400_BAD_REQUEST)
+
             if booking.payment_id:
-                if booking.payment_status == 'pending':
-                    payment_intent = stripe.PaymentIntent.retrieve(booking.payment_id)
+                payment_intent = stripe.PaymentIntent.retrieve(booking.payment_id)
+
+                if payment_intent.status == 'succeeded':
+                    # Paid, but the webhook never reached us. Confirm now instead of charging again.
+                    handle_payment_intent_succeeded(payment_intent)
+                    return Response({'alreadyPaid': True, 'bookingId': booking.booking_id})
+
+                if payment_intent.status != 'canceled':
                     return Response({
+                        'bookingId': booking.booking_id,
                         'clientSecret': payment_intent.client_secret,
                         'publishableKey': settings.STRIPE_PUBLISHABLE_KEY,
                         'amount': booking.total_price,
                         'currency': 'INR',
                     })
-                else:
-                    return Response({'error': 'Payment already processed for this booking'}, status=status.HTTP_400_BAD_REQUEST)
-            
+
             amount = int(booking.total_price * 100)
-            
             payment_intent = stripe.PaymentIntent.create(
                 amount=amount,
                 currency='inr',
