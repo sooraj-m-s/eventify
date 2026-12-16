@@ -34,6 +34,13 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
   const reconnectTimeoutRef = useRef(null)
   const pingIntervalRef = useRef(null)
   const statusUpdateIntervalRef = useRef(null)
+  const otherUserRef = useRef(otherUser)
+  const onUserStatusUpdateRef = useRef(onUserStatusUpdate)
+
+  useEffect(() => {
+    otherUserRef.current = otherUser
+    onUserStatusUpdateRef.current = onUserStatusUpdate
+  })
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -102,9 +109,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
                 last_seen: data.last_seen,
               }
               setOnlineStatus(newStatus)
-              if (onUserStatusUpdate) {
-                onUserStatusUpdate(data.user_id, newStatus)
-              }
+              onUserStatusUpdateRef.current?.(data.user_id, newStatus)
             }
             break
 
@@ -158,7 +163,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
     wsRef.current.onerror = (error) => {
       console.error("WebSocket error:", error)
     }
-  }, [roomId, isOpen, userId, onUserStatusUpdate])
+  }, [roomId, isOpen, userId])
 
   const fetchMessages = async (page = 1, append = false) => {
     if (!roomId) return
@@ -368,23 +373,25 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
         setOnlineStatus(newStatus)
 
         // Notify parent component
-        if (onUserStatusUpdate && otherUser) {
-          onUserStatusUpdate(otherUser.user_id, newStatus)
+        const other = otherUserRef.current
+        if (other?.user_id) {
+          onUserStatusUpdateRef.current?.(other.user_id, newStatus)
         }
       }
     } catch (error) {
       console.error("Error refreshing user status:", error)
     }
-  }, [roomId, onUserStatusUpdate, otherUser])
+  }, [roomId])
 
   useEffect(() => {
-    if (otherUser) {
+    const other = otherUserRef.current
+    if (other && typeof other.is_online === "boolean") {
       setOnlineStatus({
-        is_online: otherUser.is_online || false,
-        status_text: otherUser.online_status || otherUser.last_seen_display || "offline",
+        is_online: other.is_online,
+        status_text: other.online_status || other.last_seen_display || (other.is_online ? "online" : "offline"),
       })
     }
-  }, [otherUser])
+  }, [roomId])
 
   const fetchRoomDetails = async () => {
     if (!roomId) return
@@ -420,6 +427,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
 
     return () => {
       if (wsRef.current) {
+        wsRef.current.onclose = null
         wsRef.current.close()
       }
       if (typingTimeoutRef.current) {

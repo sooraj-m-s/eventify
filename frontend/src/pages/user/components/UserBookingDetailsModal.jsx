@@ -1,5 +1,5 @@
 import { X, Calendar, Clock, MapPin, FileText, Loader, MessageSquare, Star, Edit2 } from "lucide-react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useMemo } from "react"
 import CancellationConfirmationModal from "./CancellationConfirmationModal"
 import { toast } from "sonner"
 import ChatModal from "@/components/ChatModal"
@@ -27,10 +27,10 @@ const UserBookingDetailsModal = ({
   const [reviewRating, setReviewRating] = useState(5)
   const [isLoadingReview, setIsLoadingReview] = useState(false)
   const [isSubmittingReview, setIsSubmittingReview] = useState(false)
-  const otheruser = {
+  const otheruser = useMemo(() => ({
     full_name: booking.event.organizer_name,
     profile_image: booking.event.organizer_image
-  }
+  }), [booking.event.organizer_name, booking.event.organizer_image])
 
   useEffect(() => {
     if (booking?.event?.is_completed) {

@@ -22,26 +22,30 @@ class ChatConsumer(AsyncWebsocketConsumer):
         }))
     
     async def disconnect(self, close_code):
-        if self.user_id:
-            await self.update_user_status(self.user_id, False)
-            await self.broadcast_user_status(self.user_id, False)
-        
         await self.channel_layer.group_discard(
             self.room_group_name,
             self.channel_name
         )
-    
+
+        if self.user_id:
+            remaining = await self.change_connection_count(-1)
+            if remaining == 0:
+                await self.update_user_status(self.user_id, False)
+                await self.broadcast_user_status(self.user_id, False)
+
     async def receive(self, text_data):
         try:
             text_data_json = json.loads(text_data)
             message_type = text_data_json.get('type')
-            
+
             if message_type == 'user_connected':
                 user_id = text_data_json.get('user_id')
                 if user_id:
-                    self.user_id = user_id
-                    await self.update_user_status(user_id, True)
-                    await self.broadcast_user_status(user_id, True)
+                    if self.user_id is None:
+                        self.user_id = user_id
+                        await self.change_connection_count(+1)
+                    await self.update_user_status(self.user_id, True)
+                    await self.broadcast_user_status(self.user_id, True)
                     
             elif message_type == 'typing':
                 user_id = text_data_json.get('user_id')
@@ -56,6 +60,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
                     )
                     
             elif message_type == 'ping':
+                if self.user_id:
+                    await self.refresh_connection_count()
                 user_id = text_data_json.get('user_id')
                 if user_id:
                     await self.update_last_activity(user_id)
@@ -103,6 +109,36 @@ class ChatConsumer(AsyncWebsocketConsumer):
             'last_seen': event.get('last_seen')
         }))
     
+    CONNECTION_COUNT_TTL = 120
+
+    def _connection_key(self):
+        return f'chat_connections:{self.user_id}'
+
+    @database_sync_to_async
+    def change_connection_count(self, delta):
+        from django.core.cache import cache
+        key = self._connection_key()
+        if delta > 0:
+            cache.add(key, 0, timeout=self.CONNECTION_COUNT_TTL)
+            count = cache.incr(key, delta)
+            cache.touch(key, self.CONNECTION_COUNT_TTL)
+            return count
+        try:
+            count = cache.decr(key, -delta)
+        except ValueError:
+            count = 0
+        if count <= 0:
+            cache.delete(key)
+            count = 0
+        return count
+
+    @database_sync_to_async
+    def refresh_connection_count(self):
+        from django.core.cache import cache
+        key = self._connection_key()
+        if not cache.touch(key, self.CONNECTION_COUNT_TTL):
+            cache.add(key, 1, timeout=self.CONNECTION_COUNT_TTL)
+
     @database_sync_to_async
     def update_user_status(self, user_id, is_online):
         try:
