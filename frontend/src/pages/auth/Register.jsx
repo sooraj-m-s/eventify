@@ -1,16 +1,17 @@
 import { useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/utils/toast';
 import { useDispatch, useSelector } from 'react-redux';
 import { setLoading, setUserId } from '../../store/slices/authSlice';
 import OtpModal from '../../components/OTPModal';
 import image from "../../assets/login/img-2.jpg"
-import ImageSlider from '../../components/ImageSlider';
+import AuthLayout from "@/components/AuthLayout";
 import CustomGoogleButton from '../../components/CustomGoogleButton';
 import { Eye, EyeOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { registerUser } from '@/api/user';
 
 
+import Spinner from "@/components/ui/Spinner"
 const Register = () => {
   const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
@@ -23,7 +24,6 @@ const Register = () => {
     mobile: '',
   });
   const [errors, setErrors] = useState({});
-  const sliderImages = [image]
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -124,48 +124,44 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
-      {/* Form - Left Side */}
-      <div className="w-full max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
-        <h2 className="text-2xl font-bold mb-6 text-center">Create Account</h2>
-
+    <AuthLayout image={image} title="Create Account" subtitle="Join Eventify to discover and book amazing events">
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Full Name */}
           <div>
-            <label className="block text-sm font-medium mb-1">Full Name</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
             <input
               type="text"
               name="full_name"
               value={formData.full_name}
               onChange={handleChange}
-              className={`w-full px-3 py-2 border rounded-md ${errors.full_name ? 'border-red-500' : 'border-gray-300'}`}
+              className={`w-full px-3 py-2.5 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 ${errors.full_name ? 'border-red-500' : 'border-gray-300'}`}
             />
             {errors.full_name && <p className="text-red-500 text-sm mt-1">{errors.full_name}</p>}
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium mb-1">Email</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input
               type="text"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className={`w-full px-3 py-2 border rounded-md ${errors.email ? 'border-red-500' : 'border-gray-300'}`}
+              className={`w-full px-3 py-2.5 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 ${errors.email ? 'border-red-500' : 'border-gray-300'}`}
             />
             {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-sm font-medium mb-1">Password</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                className={`w-full px-3 py-2 border rounded-md ${errors.password ? 'border-red-500' : 'border-gray-300'}`}
+                className={`w-full px-3 py-2.5 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 ${errors.password ? 'border-red-500' : 'border-gray-300'}`}
               />
               <button
                 type="button"
@@ -184,14 +180,14 @@ const Register = () => {
 
           {/* Confirm Password */}
           <div>
-            <label className="block text-sm font-medium mb-1">Confirm Password</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 name="confirm_password"
                 value={formData.confirm_password}
                 onChange={handleChange}
-                className={`w-full px-3 py-2 border rounded-md ${errors.confirm_password ? 'border-red-500' : 'border-gray-300'}`}
+                className={`w-full px-3 py-2.5 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 ${errors.confirm_password ? 'border-red-500' : 'border-gray-300'}`}
               />
               <button
                 type="button"
@@ -210,46 +206,27 @@ const Register = () => {
 
           {/* Mobile */}
           <div>
-            <label className="block text-sm font-medium mb-1">Mobile</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Mobile</label>
             <input
               type="tel"
               name="mobile"
               value={formData.mobile}
               onChange={handleChange}
-              className={`w-full px-3 py-2 border rounded-md ${errors.mobile ? 'border-red-500' : 'border-gray-300'}`}
+              className={`w-full px-3 py-2.5 border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 ${errors.mobile ? 'border-red-500' : 'border-gray-300'}`}
             />
             {errors.mobile && <p className="text-red-500 text-sm mt-1">{errors.mobile}</p>}
           </div>
 
           <button
             type="submit"
-            className={`w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors ${loading ? 'opacity-50 cursor-not-allowed' : ''
+            className={`w-full bg-sky-500 text-white font-semibold py-3 px-4 rounded-xl hover:bg-sky-400 shadow-[0_0_24px_rgba(14,165,233,0.35)] transition-colors ${loading ? 'opacity-50 cursor-not-allowed' : ''
               }`}
             disabled={loading}
           >
             {loading ? (
-              <span>
-                <svg
-                  className="animate-spin h-5 w-5 mr-2 inline"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  ></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  ></path>
-                </svg>
-                Loading...
+              <span className="inline-flex items-center justify-center gap-2">
+                <Spinner size="sm" />
+                Creating account…
               </span>
             ) : (
               'Register'
@@ -258,19 +235,16 @@ const Register = () => {
           <CustomGoogleButton />
 
           <div className="text-center mt-4">
-            <Link to="/login" className="text-sm text-blue-600 hover:text-blue-700 transition-colors">
-              Back to Login
-            </Link>
+            <p className="text-sm text-gray-600">
+              Already have an account?{" "}
+              <Link to="/login" className="font-medium text-sky-600 hover:text-sky-500 transition-colors">
+                Sign in
+              </Link>
+            </p>
           </div>
         </form>
         <OtpModal />
-      </div>
-
-      {/* Image Slider - Right Side */}
-      <div className="hidden md:block md:w-1/2 h-screen">
-        <ImageSlider images={sliderImages} />
-      </div>
-    </div>
+    </AuthLayout>
   );
 };
 

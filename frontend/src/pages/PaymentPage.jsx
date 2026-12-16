@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate, useLocation } from "react-router-dom"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import PaymentWrapper from "../components/PaymentWrapper"
 import { getPaymentStatus } from "../services/paymentService"
 import axiosInstance from "../utils/axiosInstance"
 import { Loader } from "lucide-react"
 import PaymentConfirmationModal from "./PaymentConfirmationPage"
+import PageLoader from "@/components/ui/PageLoader"
 
 
 const PaymentPage = () => {
@@ -133,10 +134,7 @@ const PaymentPage = () => {
   if (loading && !showConfirmation) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center">
-          <Loader className="h-8 w-8 animate-spin text-gray-500" />
-          <p className="mt-2 text-gray-600">Loading payment details...</p>
-        </div>
+        <PageLoader title="Loading payment…" subtitle="Preparing your secure checkout, please wait…" />
       </div>
     )
   }
@@ -149,7 +147,7 @@ const PaymentPage = () => {
           <p className="text-gray-600">{error}</p>
           <button
             onClick={() => navigate(-1)}
-            className="mt-4 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+            className="mt-4 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
           >
             Go Back
           </button>
@@ -166,7 +164,7 @@ const PaymentPage = () => {
           <p className="text-gray-600">The booking you're looking for doesn't exist or has been removed.</p>
           <button
             onClick={() => navigate("/")}
-            className="mt-4 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+            className="mt-4 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
           >
             Go Home
           </button>

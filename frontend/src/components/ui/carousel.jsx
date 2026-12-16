@@ -154,7 +154,7 @@ function CarouselPrevious({
       data-slot="carousel-previous"
       variant={variant}
       size={size}
-      className={cn("absolute size-8 rounded-full", orientation === "horizontal"
+      className={cn("absolute z-10 size-9 rounded-full border-gray-200 bg-white/90 text-gray-800 shadow-md backdrop-blur hover:bg-white dark:border-white/15 dark:bg-[#141416]/85 dark:text-white dark:hover:bg-[#1c1c1f] disabled:opacity-40", orientation === "horizontal"
         ? "top-1/2 -left-12 -translate-y-1/2"
         : "-top-12 left-1/2 -translate-x-1/2 rotate-90", className)}
       disabled={!canScrollPrev}
@@ -179,7 +179,7 @@ function CarouselNext({
       data-slot="carousel-next"
       variant={variant}
       size={size}
-      className={cn("absolute size-8 rounded-full", orientation === "horizontal"
+      className={cn("absolute z-10 size-9 rounded-full border-gray-200 bg-white/90 text-gray-800 shadow-md backdrop-blur hover:bg-white dark:border-white/15 dark:bg-[#141416]/85 dark:text-white dark:hover:bg-[#1c1c1f] disabled:opacity-40", orientation === "horizontal"
         ? "top-1/2 -right-12 -translate-y-1/2"
         : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90", className)}
       disabled={!canScrollNext}

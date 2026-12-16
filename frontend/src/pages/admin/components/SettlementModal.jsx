@@ -3,6 +3,7 @@ import { IndianRupee, XCircle } from "lucide-react"
 import axiosInstance from "@/utils/axiosInstance"
 
 
+import Spinner from "@/components/ui/Spinner"
 const SettlementModal = ({ event, onClose, onSuccess }) => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -35,7 +36,7 @@ const SettlementModal = ({ event, onClose, onSuccess }) => {
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
         <div className="p-6 border-b border-gray-200">
           <h2 className="text-xl font-bold">Confirm Settlement</h2>
@@ -100,7 +101,7 @@ const SettlementModal = ({ event, onClose, onSuccess }) => {
             >
               {loading ? (
                 <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                  <Spinner size="sm" className="mr-2" />
                   Processing...
                 </>
               ) : (

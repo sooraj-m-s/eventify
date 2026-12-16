@@ -2,12 +2,13 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts"
-import { Calendar, FileSpreadsheet, FileIcon as FilePdf, RefreshCw, IndianRupee, Users, ShoppingBag } from "lucide-react"
+import { Calendar, FileSpreadsheet, FileIcon as FilePdf, IndianRupee, Users, ShoppingBag } from "lucide-react"
 import Sidebar from "./components/Sidebar"
 import axiosInstance from "../../utils/axiosInstance"
 import LoadingSpinner from "./components/LoadingSpinner"
 
 
+import Spinner from "@/components/ui/Spinner"
 const AdminDashboard = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -208,7 +209,7 @@ const AdminDashboard = () => {
                   <select
                     value={selectedOrganizer}
                     onChange={(e) => setSelectedOrganizer(e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#333333]"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"
                   >
                     <option value="">All Organizers</option>
                     {organizers.map((organizer) => (
@@ -221,7 +222,7 @@ const AdminDashboard = () => {
 
                 <div className="w-full md:w-2/5">
                   <label className="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
-                  <div className="flex items-center border border-gray-300 rounded-lg px-3 py-2 focus-within:ring-2 focus-within:ring-[#333333]">
+                  <div className="flex items-center border border-gray-300 rounded-lg px-3 py-2 focus-within:ring-2 focus-within:ring-sky-500">
                     <Calendar className="h-5 w-5 text-gray-400 mr-2" />
                     <DatePicker
                       selectsRange={true}
@@ -231,7 +232,7 @@ const AdminDashboard = () => {
                       maxDate={new Date()} // Prevent selecting future dates
                       isClearable={true}
                       placeholderText="Select date range"
-                      className="w-full focus:outline-none"
+                      className="w-full bg-transparent focus:outline-none"
                       dateFormat="MMM d, yyyy"
                     />
                   </div>
@@ -247,7 +248,7 @@ const AdminDashboard = () => {
                     className="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:bg-green-300"
                   >
                     {downloadingReport && downloadFormat === "excel" ? (
-                      <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                      <Spinner size="sm" className="mr-2" />
                     ) : (
                       <FileSpreadsheet className="h-4 w-4 mr-2" />
                     )}
@@ -260,7 +261,7 @@ const AdminDashboard = () => {
                     className="flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:bg-red-300"
                   >
                     {downloadingReport && downloadFormat === "pdf" ? (
-                      <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
+                      <Spinner size="sm" className="mr-2" />
                     ) : (
                       <FilePdf className="h-4 w-4 mr-2" />
                     )}
@@ -272,7 +273,7 @@ const AdminDashboard = () => {
 
             {/* Loading State */}
             {loading && (
-              <LoadingSpinner className="items-center h-64" />
+              <LoadingSpinner title="Loading dashboard…" subtitle="Crunching the latest platform numbers…" />
             )}
 
             {/* Error State */}

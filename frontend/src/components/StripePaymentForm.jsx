@@ -1,8 +1,9 @@
 import { useState } from "react"
 import { useStripe, useElements, PaymentElement } from "@stripe/react-stripe-js"
-import { Loader } from "lucide-react"
+import {  } from "lucide-react"
 
 
+import Spinner from "@/components/ui/Spinner"
 const StripePaymentForm = ({
   amount,
   currency,
@@ -76,7 +77,7 @@ const StripePaymentForm = ({
       >
         {isLoading ? (
           <>
-            <Loader className="animate-spin h-4 w-4 mr-2" />
+            <Spinner size="sm" className="mr-2" />
             Processing...
           </>
         ) : (

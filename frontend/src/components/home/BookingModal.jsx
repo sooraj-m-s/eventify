@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
-import { X, Calendar, Clock, MapPin, Loader, ChevronDown, Tag, Check, Wallet } from "lucide-react"
-import { toast } from "sonner"
+import { X, Calendar, Clock, MapPin, ChevronDown, Tag, Check, Wallet } from "lucide-react"
+import { toast } from "@/utils/toast"
 import axiosInstance from "@/utils/axiosInstance"
 import { useNavigate } from "react-router-dom"
 
 
+import Spinner from "@/components/ui/Spinner"
 const BookingModal = ({ event, onClose, user }) => {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
@@ -213,7 +214,7 @@ const BookingModal = ({ event, onClose, user }) => {
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-4 sm:p-6 border-b">
           <h2 className="text-xl sm:text-2xl font-bold">Book Tickets</h2>
@@ -272,7 +273,7 @@ const BookingModal = ({ event, onClose, user }) => {
                       type="text"
                       value={bookingName}
                       onChange={(e) => setBookingName(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                       placeholder={user?.full_name || "Enter booking name"}
                     />
                     <p className="text-xs text-gray-500 mt-1">Leave empty to use your account name</p>
@@ -287,7 +288,7 @@ const BookingModal = ({ event, onClose, user }) => {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       rows={3}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                       placeholder="Any special requests or notes for the organizer"
                     />
                   </div>
@@ -328,7 +329,7 @@ const BookingModal = ({ event, onClose, user }) => {
                     <div className="mb-4">
                       <div className="flex items-center justify-between mb-3">
                         <span className="text-sm font-medium text-gray-700">Have a coupon?</span>
-                        {fetchingCoupons && <Loader className="h-4 w-4 animate-spin text-gray-500" />}
+                        {fetchingCoupons && <Spinner size="sm" className="text-gray-500" />}
                       </div>
 
                       {appliedCoupon ? (
@@ -359,7 +360,7 @@ const BookingModal = ({ event, onClose, user }) => {
                               disabled={couponLoading || !couponCode.trim()}
                               className="shrink-0 px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
                             >
-                              {couponLoading ? <Loader className="h-4 w-4 animate-spin" /> : "Apply"}
+                              {couponLoading ? <Spinner size="sm" /> : "Apply"}
                             </button>
                           </div>
 
@@ -367,7 +368,7 @@ const BookingModal = ({ event, onClose, user }) => {
                           <div>
                             {fetchingCoupons ? (
                               <div className="text-center py-3 text-sm text-gray-500 border border-gray-200 rounded-md">
-                                <Loader className="h-4 w-4 animate-spin inline mr-2" />
+                                <Spinner size="sm" className="inline mr-2" />
                                 Loading available coupons...
                               </div>
                             ) : availableCoupons.length > 0 ? (
@@ -461,12 +462,12 @@ const BookingModal = ({ event, onClose, user }) => {
                       ? "bg-green-500 text-white hover:bg-green-600 disabled:bg-green-300"
                       : walletChecked && walletBalance < finalAmount
                         ? "bg-red-500 text-white cursor-not-allowed"
-                        : "bg-purple-500 text-white hover:bg-purple-600 disabled:bg-purple-300"
+                        : "border border-sky-200 bg-sky-50 text-gray-900 hover:bg-sky-100 hover:border-sky-300 disabled:opacity-60 dark:border-sky-500/40 dark:bg-sky-500/10 dark:text-white dark:hover:bg-sky-500/20 dark:hover:border-sky-500/60"
                   }`}
                 >
                   {walletLoading || loading ? (
                     <>
-                      <Loader className="animate-spin h-4 w-4 mr-2" />
+                      <Spinner size="sm" className="mr-2" />
                       {walletLoading ? "Checking..." : "Processing..."}
                     </>
                   ) : (
@@ -485,7 +486,7 @@ const BookingModal = ({ event, onClose, user }) => {
                 >
                   {loading ? (
                     <>
-                      <Loader className="animate-spin h-4 w-4 mr-2" />
+                      <Spinner size="sm" className="mr-2" />
                       Processing...
                     </>
                   ) : (

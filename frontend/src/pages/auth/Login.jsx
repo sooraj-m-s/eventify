@@ -1,13 +1,14 @@
 import { useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import { Eye, EyeOff } from "lucide-react"
 import { useDispatch } from "react-redux"
 import { setUser } from "../../store/slices/authSlice"
-import ImageSlider from "../../components/ImageSlider"
+import AuthLayout from "@/components/AuthLayout"
 import image from "../../assets/login/img-1.jpeg"
 import CustomGoogleButton from "../../components/CustomGoogleButton"
 import { loginUser } from "@/api/user"
+import Spinner from "@/components/ui/Spinner"
 
 
 const Login = () => {
@@ -85,7 +86,7 @@ const Login = () => {
         profile_image: response.data.profile_image,
         role: response.data.role
       }))
-      toast.success("Login successful! Redirecting to home...")
+      toast.login("Welcome back! Redirecting to home…")
       navigate("/")
     } catch (error) {
       if (error.response?.data?.detail?.detail) {
@@ -100,25 +101,7 @@ const Login = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
-      {/* Image Slider - Left Side */}
-      <div className="hidden md:block md:w-1/2 h-screen">
-        <ImageSlider images={image} />
-      </div>
-
-      {/* Login Form - Right Side */}
-      <div className="w-full md:w-1/2 bg-white flex items-center justify-center p-8">
-        <div className="w-full max-w-md">
-          {/* Mobile Slider (only visible on mobile) */}
-          <div className="md:hidden h-48 mb-8 rounded-lg overflow-hidden">
-            <ImageSlider images={image} />
-          </div>
-
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
-            <p className="text-gray-600">Sign in to continue to your account</p>
-          </div>
-
+    <AuthLayout image={image} title="Welcome Back" subtitle="Sign in to continue to your account">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <label htmlFor="email" className="block text-sm font-medium text-gray-700">
@@ -131,7 +114,7 @@ const Login = () => {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="Enter your email"
-                className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full p-3 border rounded-xl border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
               />
             </div>
 
@@ -147,7 +130,7 @@ const Login = () => {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="Enter your password"
-                  className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
+                  className="w-full p-3 border rounded-xl border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 pr-10"
                 />
                 <button
                   type="button"
@@ -175,11 +158,11 @@ const Login = () => {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full py-3 px-4 rounded-md text-white font-medium ${
-                loading ? "bg-blue-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"
+              className={`w-full py-3 px-4 rounded-xl text-white font-semibold ${
+                loading ? "bg-sky-500/60 cursor-not-allowed" : "bg-sky-500 hover:bg-sky-400 shadow-[0_0_24px_rgba(14,165,233,0.35)]"
               } transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500`}
             >
-              {loading ? "Logging in..." : "Sign in"}
+              {loading ? <span className="inline-flex items-center justify-center gap-2"><Spinner size="sm" />Logging in…</span> : "Sign in"}
             </button>
 
             <div className="text-center mt-4">
@@ -192,9 +175,7 @@ const Login = () => {
             </div>
             <CustomGoogleButton />
           </form>
-        </div>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }
 

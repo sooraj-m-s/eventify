@@ -1,12 +1,13 @@
 import { Download, Clock, X } from "lucide-react"
 
 
+import Spinner from "@/components/ui/Spinner"
 const WithdrawConfirmationModal = ({ isOpen, onClose, walletBalance, onConfirm, isLoading }) => {
   if (!isOpen) return null
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="fixed inset-0 bg-opacity-50 backdrop-blur-sm bg-black/30" onClick={onClose}></div>
+      <div className="fixed inset-0 backdrop-blur-sm bg-black/30" onClick={onClose}></div>
 
       <div className="relative bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6">
         {/* Header */}
@@ -64,7 +65,7 @@ const WithdrawConfirmationModal = ({ isOpen, onClose, walletBalance, onConfirm, 
           >
             {isLoading ? (
               <>
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                <Spinner size="sm" />
                 Processing...
               </>
             ) : (

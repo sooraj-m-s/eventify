@@ -1,13 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from "react"
-import { X, Send, ImageIcon, Loader, Check, CheckCheck, Download, Eye } from "lucide-react"
+import { X, Send, ImageIcon, Check, CheckCheck, Download, Eye } from "lucide-react"
 import { useSelector } from "react-redux"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import uploadToCloudinary from "@/utils/cloudinaryUpload"
 import axiosInstance from "@/utils/axiosInstance"
 import defaultUser from '../assets/images/default-user.png'
 import defaultWarning from '../assets/images/default-warning.png'
+import PageLoader from "@/components/ui/PageLoader"
 
 
+import Spinner from "@/components/ui/Spinner"
 const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) => {
   const userData = useSelector((state) => state.auth)
   const userId = userData.user_id || userData.userId
@@ -515,14 +517,14 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
                 </div>
 
                 {/* Image overlay with actions */}
-                <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-200 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-200 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100">
                   <div className="flex space-x-2">
                     <button
                       onClick={(e) => {
                         e.stopPropagation()
                         window.open(message.media_url, "_blank")
                       }}
-                      className="p-2 bg-white bg-opacity-90 rounded-full hover:bg-opacity-100 transition-all shadow-lg"
+                      className="p-2 bg-white/90 rounded-full hover:bg-white transition-all shadow-lg"
                       title="View full size"
                     >
                       <Eye className="h-4 w-4 text-gray-700" />
@@ -532,7 +534,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
                         e.stopPropagation()
                         handleFileDownload(message.media_url, message.media_filename || "image.jpg")
                       }}
-                      className="p-2 bg-white bg-opacity-90 rounded-full hover:bg-opacity-100 transition-all shadow-lg"
+                      className="p-2 bg-white/90 rounded-full hover:bg-white transition-all shadow-lg"
                       title="Download image"
                     >
                       <Download className="h-4 w-4 text-gray-700" />
@@ -630,7 +632,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
           {/* Loading older messages indicator */}
           {loadingOlder && (
             <div className="flex items-center justify-center py-4">
-              <Loader className="animate-spin h-5 w-5 text-blue-500 mr-2" />
+              <Spinner size="md" className="text-blue-500 mr-2" />
               <span className="text-sm text-gray-600">Loading older messages...</span>
             </div>
           )}
@@ -646,10 +648,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
 
           {loading ? (
             <div className="flex items-center justify-center h-full">
-              <div className="text-center">
-                <Loader className="animate-spin h-8 w-8 text-blue-500 mx-auto mb-3" />
-                <span className="text-gray-600">Loading messages...</span>
-              </div>
+              <PageLoader compact title="Loading messages…" />
             </div>
           ) : messages.length === 0 ? (
             <div className="flex items-center justify-center h-full text-center">
@@ -774,7 +773,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
 
               {(sending || uploading) && (
                 <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
-                  <Loader className="animate-spin h-4 w-4 text-blue-500" />
+                  <Spinner size="sm" className="text-blue-500" />
                 </div>
               )}
             </div>

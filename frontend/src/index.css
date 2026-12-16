@@ -1,2 +1,58 @@
 @import "tailwindcss";
+@import "./styles/dark-theme.css";
 
+/* Theme is driven by a "dark" class on <html> (set before paint in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-blue-50: #f0f9ff;
+  --color-blue-100: #e0f2fe;
+  --color-blue-200: #bae6fd;
+  --color-blue-300: #7dd3fc;
+  --color-blue-400: #38bdf8;
+  --color-blue-500: #0ea5e9;
+  --color-blue-600: #0ea5e9;
+  --color-blue-700: #0284c7;
+  --color-blue-800: #0369a1;
+  --color-blue-900: #075985;
+  --color-indigo-50: #f0f9ff;
+  --color-indigo-100: #e0f2fe;
+  --color-indigo-500: #0ea5e9;
+  --color-indigo-600: #0ea5e9;
+  --color-indigo-700: #0284c7;
+  --color-indigo-800: #0369a1;
+  --color-indigo-900: #075985;
+}
+
+/* ---------- Base page colours ---------- */
+html { background: #f8fafc; color-scheme: light; }
+html.dark { background: #0a0a0b; color-scheme: dark; }
+body { background: transparent; color: #0f172a; }
+html.dark body { color: #f4f4f5; }
+
+/* ---------- Theme switch: circular "spread" reveal (View Transitions API) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: eventify-theme-reveal 650ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes eventify-theme-reveal {
+  from { clip-path: circle(0 at var(--theme-x, 100%) var(--theme-y, 0%)); }
+  to { clip-path: circle(var(--theme-r, 150%) at var(--theme-x, 100%) var(--theme-y, 0%)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; }
+}
+
+
+/* Branded loader: indeterminate progress bar */
+@keyframes eventify-progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+.eventify-progress-bar {
+  animation: eventify-progress 1.4s ease-in-out infinite;
+}

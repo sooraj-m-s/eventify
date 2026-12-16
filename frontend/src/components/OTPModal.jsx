@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { toast } from "sonner";
+import { toast } from "@/utils/toast";
 import { X } from 'lucide-react'
 import { setError, setLoading, setUser, setUserId } from '../store/slices/authSlice';
 import axiosInstance from '../utils/axiosInstance';
+import Spinner from "@/components/ui/Spinner"
 
 
 const OtpModal = () => {
@@ -206,7 +207,7 @@ const OtpModal = () => {
           disabled={loading || countdown === 0}
           className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors disabled:bg-blue-400 disabled:cursor-not-allowed mb-3"
         >
-          {loading ? "Verifying..." : "Verify OTP"}
+          {loading ? <span className="inline-flex items-center justify-center gap-2"><Spinner size="sm" />Verifying…</span> : "Verify OTP"}
         </button>
 
         <div className="text-center mt-4">

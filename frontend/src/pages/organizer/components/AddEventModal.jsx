@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
-import { X, Clock, Users, MapPin, Upload, Loader, IndianRupee } from "lucide-react"
-import { toast } from "sonner"
+import { X, Clock, Users, MapPin, Upload, IndianRupee } from "lucide-react"
+import { toast } from "@/utils/toast"
 import axiosInstance from "../../../utils/axiosInstance"
 import uploadToCloudinary from "../../../utils/cloudinaryUpload"
 
 
+import Spinner from "@/components/ui/Spinner"
 const AddEventModal = ({ onClose, onEventAdded }) => {
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(false)
@@ -129,7 +130,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-6 border-b">
           <h2 className="text-2xl font-bold">Add New Event</h2>
@@ -150,7 +151,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
               name="title"
               value={formData.title}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
               placeholder="Enter event title"
             />
           </div>
@@ -166,7 +167,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
               value={formData.description}
               onChange={handleChange}
               rows={5}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
               placeholder="Enter event description"
             />
           </div>
@@ -181,7 +182,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
               name="category"
               value={formData.category}
               onChange={handleChange}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
             >
               <option value="">Select category</option>
               {categories.map((category) => (
@@ -205,7 +206,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
                   name="date"
                   value={formData.date}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                 />
               </div>
             </div>
@@ -220,7 +221,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
                   name="time"
                   value={formData.time}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black appearance-none"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 appearance-none"
                 >
                   <option value="">Select start time</option>
                   {Array.from({ length: 24 }).flatMap((_, hour) =>
@@ -259,7 +260,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
                   onChange={handleChange}
                   min="0"
                   step="0.01"
-                  className="w-full px-3 py-2 pl-8 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                  className="w-full px-3 py-2 pl-8 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                   placeholder="0.00"
                 />
                 <IndianRupee className="absolute left-3 top-2.5 text-gray-400" size={18} />
@@ -278,7 +279,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
                   value={formData.ticketLimit}
                   onChange={handleChange}
                   min="1"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                   placeholder="100"
                 />
                 <Users className="absolute right-3 top-2.5 text-gray-400" size={18} />
@@ -298,7 +299,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
                 name="location"
                 value={formData.location}
                 onChange={handleChange}
-                className="w-full px-3 py-2 pl-8 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                className="w-full px-3 py-2 pl-8 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                 placeholder="Enter location"
               />
               <MapPin className="absolute left-3 top-2.5 text-gray-400" size={18} />
@@ -312,7 +313,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
             </label>
             {imageUploading ? (
               <div className="border-2 border-dashed border-gray-300 rounded-md p-6 text-center">
-                <Loader className="h-8 w-8 mx-auto animate-spin text-gray-400" />
+                <Spinner size="xl" className="mx-auto text-gray-400" />
                 <p className="mt-2 text-sm text-gray-500">Uploading image...</p>
               </div>
             ) : previewImage ? (
@@ -359,7 +360,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
                   name="cancellationAvailable"
                   checked={formData.cancellationAvailable}
                   onChange={handleChange}
-                  className="h-4 w-4 text-black focus:ring-black border-gray-300 rounded"
+                  className="h-4 w-4 text-black focus:ring-sky-500 border-gray-300 rounded"
                 />
                 <label htmlFor="cancellationAvailable" className="ml-2 block text-sm font-medium text-gray-700">
                   Allow cancellation for this event
@@ -380,7 +381,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
                 value={formData.termsAndConditions}
                 onChange={handleChange}
                 rows={4}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                 placeholder="Enter terms and conditions"
               />
             </div>
@@ -399,11 +400,11 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
             <button
               type="submit"
               disabled={loading || imageUploading}
-              className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-400 flex items-center"
+              className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400 disabled:bg-gray-400 flex items-center"
             >
               {loading ? (
                 <>
-                  <Loader className="animate-spin h-4 w-4 mr-2" />
+                  <Spinner size="sm" className="mr-2" />
                   Creating Event...
                 </>
               ) : (

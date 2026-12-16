@@ -5,15 +5,14 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   Legend, PieChart, Pie, Cell
 } from "recharts"
-import {
-  Calendar, FileSpreadsheet, FileIcon as FilePdf, RefreshCw, IndianRupee,
-  Users, ShoppingBag, TrendingUp, Filter
-} from "lucide-react"
+import { Calendar, FileSpreadsheet, FileIcon as FilePdf, IndianRupee, Users, ShoppingBag, TrendingUp, Filter } from "lucide-react"
 import OrganizerSidebar from "./components/OrganizerSidebar"
 import axiosInstance from "../../utils/axiosInstance"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
+import PageLoader from "@/components/ui/PageLoader"
 
 
+import Spinner from "@/components/ui/Spinner"
 const OrganizerDashboard = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -304,7 +303,7 @@ const OrganizerDashboard = () => {
                         className="flex items-center px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:bg-green-300 text-sm"
                       >
                         {downloadingReport && downloadFormat === "excel" ? (
-                          <RefreshCw className="h-4 w-4 animate-spin" />
+                          <Spinner size="sm" />
                         ) : (
                           <FileSpreadsheet className="h-4 w-4" />
                         )}
@@ -316,7 +315,7 @@ const OrganizerDashboard = () => {
                         className="flex items-center px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:bg-red-300 text-sm"
                       >
                         {downloadingReport && downloadFormat === "pdf" ? (
-                          <RefreshCw className="h-4 w-4 animate-spin" />
+                          <Spinner size="sm" />
                         ) : (
                           <FilePdf className="h-4 w-4" />
                         )}
@@ -329,12 +328,7 @@ const OrganizerDashboard = () => {
 
             {/* Loading State */}
             {loading && (
-              <div className="flex justify-center items-center h-64">
-                <div className="flex flex-col items-center">
-                  <RefreshCw className="h-8 w-8 animate-spin text-gray-500" />
-                  <p className="mt-2 text-gray-600">Loading dashboard data...</p>
-                </div>
-              </div>
+              <PageLoader title="Loading dashboard…" subtitle="Crunching your event numbers, please wait…" />
             )}
 
             {/* Error State */}

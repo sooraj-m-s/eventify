@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import axiosInstance from "@/utils/axiosInstance"
 import CreateCouponModal from "./components/CreateCouponModal"
 import EditCouponModal from "./components/EditCouponModal"
@@ -169,7 +169,7 @@ const CouponManagement = () => {
 
           <div className="p-2 md:p-6">
             {loading ? (
-              <LoadingSpinner />
+              <LoadingSpinner title="Loading coupons…" subtitle="Fetching all coupons…" />
             ) : (
               <>
                 <div className="overflow-x-auto">

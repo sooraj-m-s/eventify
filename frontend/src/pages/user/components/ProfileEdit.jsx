@@ -1,9 +1,10 @@
 import React, { useState, useRef, useCallback } from "react";
 import { Upload, X, Lock } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/utils/toast";
 import uploadToCloudinary from "@/utils/cloudinaryUpload";
 
 
+import Spinner from "@/components/ui/Spinner"
 const ProfileEdit = React.memo(({ isVisible, initialFormData, profile, onSubmit, setIsPasswordModalOpen, setIsEditing }) => {
     const [formData, setFormData] = useState(initialFormData);
     const [imageUploading, setImageUploading] = useState(false);
@@ -104,7 +105,7 @@ const ProfileEdit = React.memo(({ isVisible, initialFormData, profile, onSubmit,
                         className="absolute bottom-0 right-0 bg-white text-gray-700 rounded-full p-2 shadow-md hover:bg-gray-100"
                     >
                         {imageUploading ? (
-                            <div className="w-5 h-5 border-2 border-t-2 border-gray-500 border-t-transparent rounded-full animate-spin"></div>
+                            <Spinner size="md" />
                         ) : (
                             <Upload size={16} />
                         )}
@@ -132,7 +133,7 @@ const ProfileEdit = React.memo(({ isVisible, initialFormData, profile, onSubmit,
                         name="full_name"
                         value={formData.full_name}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                     />
                 </div>
 
@@ -160,7 +161,7 @@ const ProfileEdit = React.memo(({ isVisible, initialFormData, profile, onSubmit,
                         name="mobile"
                         value={formData.mobile}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500"
                     />
                 </div>
 
@@ -198,10 +199,10 @@ const ProfileEdit = React.memo(({ isVisible, initialFormData, profile, onSubmit,
                     </button>
                     <button
                         type="submit"
-                        className="flex-1 sm:flex-none px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-400 whitespace-nowrap"
+                        className="flex-1 sm:flex-none px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400 disabled:bg-gray-400 whitespace-nowrap"
                         disabled={loading || imageUploading}
                     >
-                        {loading ? "Saving..." : "Save Changes"}
+                        {loading ? <span className="inline-flex items-center justify-center gap-2"><Spinner size="sm" />Saving…</span> : "Save Changes"}
                     </button>
                 </div>
             </div>

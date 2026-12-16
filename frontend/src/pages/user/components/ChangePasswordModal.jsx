@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { X, Lock, Eye, EyeOff } from 'lucide-react'
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import axiosInstance from "@/utils/axiosInstance"
+import Spinner from "@/components/ui/Spinner"
 
 
 const ChangePasswordModal = ({ isOpen, onClose }) => {
@@ -80,7 +81,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-lg w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center p-4 border-b">
           <h2 className="text-xl font-semibold flex items-center">
@@ -185,10 +186,10 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
             </button>
             <button
               type="submit"
-              className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-400"
+              className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400 disabled:bg-gray-400"
               disabled={loading}
             >
-              {loading ? "Changing..." : "Change Password"}
+              {loading ? <span className="inline-flex items-center justify-center gap-2"><Spinner size="sm" />Changing…</span> : "Change Password"}
             </button>
           </div>
         </form>

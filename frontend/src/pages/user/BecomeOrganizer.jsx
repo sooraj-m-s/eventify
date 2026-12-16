@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
-import { toast } from "sonner"
-import { Upload, Loader2, AlertCircle, CheckCircle, XCircle, X, RefreshCw } from "lucide-react"
+import { toast } from "@/utils/toast"
+import { Upload, AlertCircle, CheckCircle, XCircle, X, RefreshCw } from "lucide-react"
 import uploadToCloudinary from "../../utils/cloudinaryUpload"
 import ProfileSidebar from "./components/ProfileSidebar"
 import { fetchOrganizerProfile } from "@/api/organizer"
 import { submitOrganizerProfile } from "@/api/user"
+import PageLoader from "@/components/ui/PageLoader"
 
 
+import Spinner from "@/components/ui/Spinner"
 const BecomeOrganizer = () => {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(true)
@@ -226,10 +228,7 @@ const BecomeOrganizer = () => {
   const renderContent = () => {
     if (loading) {
       return (
-        <div className="flex justify-center items-center h-64">
-          <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
-          <span className="ml-2 text-gray-500">Checking status...</span>
-        </div>
+        <PageLoader title="Checking status…" subtitle="Looking up your organizer application…" />
       )
     }
 
@@ -518,11 +517,11 @@ const BecomeOrganizer = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black disabled:bg-gray-400 disabled:cursor-not-allowed"
+              className="flex-1 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 disabled:bg-gray-400 disabled:cursor-not-allowed"
             >
               {submitting ? (
                 <span className="flex items-center justify-center">
-                  <Loader2 className="animate-spin -ml-1 mr-2 h-4 w-4" />
+                  <Spinner size="sm" className="-ml-1 mr-2" />
                   {selectedFile ? "Uploading & Submitting..." : isReapplying ? "Re-submitting..." : "Submitting..."}
                 </span>
               ) : isReapplying ? (

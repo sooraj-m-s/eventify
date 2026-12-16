@@ -3,6 +3,7 @@ import axiosInstance from "../../utils/axiosInstance"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import { useNavigate } from "react-router-dom"
 import defaultEvent from "../../assets/images/default-event.avif"
+import SectionHeading from "./SectionHeading"
 
 
 const Categories = () => {
@@ -33,13 +34,10 @@ const Categories = () => {
   if (loading) {
     return (
       <div className="my-12">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-semibold">Browse By Category</h2>
-          <span>Loading categories...</span>
-        </div>
+        <SectionHeading eyebrow="Explore" title="Browse By Category" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="bg-gray-200 animate-pulse h-40 rounded-lg"></div>
+            <div key={i} className="h-40 animate-pulse rounded-2xl bg-gray-200 dark:bg-white/5"></div>
           ))}
         </div>
       </div>
@@ -49,10 +47,8 @@ const Categories = () => {
   if (error) {
     return (
       <div className="my-12">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-semibold">Browse By Category</h2>
-        </div>
-        <div className="text-red-500">{error}</div>
+        <SectionHeading eyebrow="Explore" title="Browse By Category" />
+        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">{error}</div>
       </div>
     )
   }
@@ -63,15 +59,13 @@ const Categories = () => {
 
   return (
     <div className="my-12">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-semibold">Browse By Category</h2>
-        <button
-          onClick={handleViewAllClick}
-          className="text-sm text-black-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
-        >
-          View all ({categories.length >= 5 ? "5+" : categories.length})
-        </button>
-      </div>
+      <SectionHeading
+        eyebrow="Explore"
+        title="Browse By Category"
+        subtitle="Find events that match what you love"
+        actionLabel={`View all (${categories.length >= 5 ? "5+" : categories.length})`}
+        onAction={handleViewAllClick}
+      />
 
       <Carousel
         opts={{
@@ -82,20 +76,21 @@ const Categories = () => {
       >
         <CarouselContent>
           {categories.map((category) => (
-            <CarouselItem key={category.categoryId} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/5">
-              <div className="relative group cursor-pointer p-1">
-                <div className="overflow-hidden rounded-lg">
+            <CarouselItem key={category.categoryId} className="basis-[70%] sm:basis-1/2 md:basis-1/3 lg:basis-1/5">
+              <div className="relative group cursor-pointer p-1" onClick={handleViewAllClick}>
+                <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10">
                   <img
                     src={category.image || defaultEvent}
                     alt={category.categoryName}
-                    className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={e => {
                       e.target.onerror = null;
                       e.target.src = defaultEvent;
                     }}
                   />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                  <h3 className="absolute inset-x-0 bottom-0 truncate p-3 text-base font-semibold text-white">{category.categoryName}</h3>
                 </div>
-                <h3 className="mt-2 text-center font-medium">{category.categoryName}</h3>
               </div>
             </CarouselItem>
           ))}

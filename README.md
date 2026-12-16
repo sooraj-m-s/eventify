@@ -51,6 +51,11 @@ Eventify is a comprehensive event management platform with integrated real-time 
 - Message read receipts
 
 
+### Dark Mode
+
+- Supports both dark and light themes (dark by default)
+- Switch themes anytime from the header toggle or the Settings page
+
 ### Admin Features
 
 - User management dashboard

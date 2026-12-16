@@ -2,13 +2,13 @@ import { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
-import {
-  Search, Filter, ChevronLeft, ChevronRight, Loader, Calendar,
-  MapPin, Users, IndianRupee, X, SlidersHorizontal
-} from "lucide-react"
+import { Search, Filter, ChevronLeft, ChevronRight, Calendar, IndianRupee, X, SlidersHorizontal } from "lucide-react"
 import axiosInstance from "../../utils/axiosInstance"
+import PageLoader from "@/components/ui/PageLoader"
 
 
+import Spinner from "@/components/ui/Spinner"
+import EventCard from "@/components/EventCard"
 const AdvancedSearchEvents = () => {
   const navigate = useNavigate()
   const [events, setEvents] = useState([])
@@ -214,11 +214,14 @@ const AdvancedSearchEvents = () => {
   }, [])
 
   return (
-    <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold mb-8">Discover Events</h1>
+    <div className="mx-auto max-w-7xl py-8 px-4 sm:px-6 lg:px-8">
+      <div className="mb-8">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Discover Events</h1>
+        <p className="mt-2 text-gray-600">Find concerts, conferences, workshops and more happening near you.</p>
+      </div>
 
       {/* Main Filters Section */}
-      <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-6 mb-8 dark:border-white/10 dark:bg-[#141416]">
         {/* Search and Quick Actions Row */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
           {/* Search Input */}
@@ -233,7 +236,7 @@ const AdvancedSearchEvents = () => {
             />
             {isSearching && (
               <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-2">
-                <Loader className="h-4 w-4 animate-spin text-blue-500" />
+                <Spinner size="sm" className="text-blue-500" />
               </div>
             )}
           </div>
@@ -372,7 +375,7 @@ const AdvancedSearchEvents = () => {
                         minDate={new Date()}
                         isClearable={true}
                         placeholderText="Select date range"
-                        className="w-full focus:outline-none"
+                        className="w-full bg-transparent focus:outline-none"
                         dateFormat="MMM d, yyyy"
                       />
                     </div>
@@ -428,7 +431,7 @@ const AdvancedSearchEvents = () => {
               <span className="text-sm text-gray-600">{totalEvents} events found</span>
               {isSearching && (
                 <span className="text-sm text-blue-600 flex items-center gap-2">
-                  <Loader className="h-4 w-4 animate-spin" />
+                  <Spinner size="sm" />
                   Updating in 3s...
                 </span>
               )}
@@ -439,10 +442,7 @@ const AdvancedSearchEvents = () => {
 
       {/* Loading State */}
       {loading && (
-        <div className="flex flex-col items-center justify-center py-12">
-          <Loader className="h-8 w-8 animate-spin text-blue-500 mb-4" />
-          <p className="text-gray-600">Loading events...</p>
-        </div>
+        <PageLoader title="Loading events…" subtitle="Finding the best events for you, please wait…" />
       )}
 
       {/* Error State */}
@@ -492,58 +492,7 @@ const AdvancedSearchEvents = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {events.map((event) => (
-              <div
-                key={event.eventId}
-                onClick={() => handleEventClick(event.eventId)}
-                className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:-translate-y-1"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={event.posterImage || `https://res.cloudinary.com/dogt3mael/image/upload/v1754464574/digital-transformation-technology-strategy-digitization-and-digitalization-of-business-processes-and-data-optimize-and-automate-operations-customer-service-management-internet-and-cloud-computing-free-photo_fhn8cc.jpg`}
-                    alt={event.title}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                    onError={e => {
-                      e.target.onerror = null;
-                      e.target.src = "https://res.cloudinary.com/dogt3mael/image/upload/v1754464574/digital-transformation-technology-strategy-digitization-and-digitalization-of-business-processes-and-data-optimize-and-automate-operations-customer-service-management-internet-and-cloud-computing-free-photo_fhn8cc.jpg";
-                    }}
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                    <p className="text-white text-sm font-medium">
-                      {new Date(event.date).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </p>
-                  </div>
-                  {event.category_name && (
-                    <div className="absolute top-2 left-2">
-                      <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">
-                        {event.category_name}
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-4">
-                  <h3 className="font-semibold text-lg mb-2 line-clamp-2">{event.title}</h3>
-
-                  <div className="flex items-center text-sm text-gray-600 mb-2">
-                    <MapPin size={16} className="mr-1 flex-shrink-0" />
-                    <span className="truncate">{event.location || "Online"}</span>
-                  </div>
-
-                  <div className="flex items-center text-sm text-gray-600 mb-3">
-                    <Users size={16} className="mr-1 flex-shrink-0" />
-                    <span className="truncate">{event.organizer_name}</span>
-                  </div>
-
-                  <div className="flex justify-between items-center">
-                    <span className="font-bold text-blue-600 text-lg">₹{event.pricePerTicket}</span>
-                    <span className="text-sm text-gray-500">{event.tickets_available} tickets left</span>
-                  </div>
-                </div>
-              </div>
+              <EventCard key={event.eventId} event={event} onClick={() => handleEventClick(event.eventId)} />
             ))}
           </div>
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import { Calendar, Plus, Edit, Eye, ChevronLeft, ChevronRight, Filter, Loader } from "lucide-react"
 import OrganizerSidebar from "./components/OrganizerSidebar"
 import AddEventModal from "./components/AddEventModal"
@@ -7,6 +7,7 @@ import EditEventModal from "./components/EditEventModal"
 import ViewEventModal from "./components/ViewEventModal"
 import { format } from "date-fns"
 import { fetchOrganizerEvents } from "@/api/organizer"
+import PageLoader from "@/components/ui/PageLoader"
 
 
 const OrganizerEventManagement = () => {
@@ -102,7 +103,7 @@ const OrganizerEventManagement = () => {
             <h1 className="text-2xl font-bold">My Events</h1>
             <button
               onClick={handleAddEvent}
-              className="flex items-center gap-2 bg-black text-white px-4 py-2 rounded-md hover:bg-gray-800 transition-colors"
+              className="flex items-center gap-2 bg-sky-500 text-white px-4 py-2 rounded-md hover:bg-sky-400 transition-colors"
             >
               <Plus size={18} />
               Add Event
@@ -119,7 +120,7 @@ const OrganizerEventManagement = () => {
               <button
                 onClick={() => handleFilterChange(null)}
                 className={`px-3 py-1 rounded-md ${
-                  filterCompleted === null ? "bg-black text-white" : "bg-gray-100 hover:bg-gray-200"
+                  filterCompleted === null ? "bg-sky-500 text-white" : "bg-gray-100 hover:bg-gray-200"
                 }`}
               >
                 All
@@ -127,7 +128,7 @@ const OrganizerEventManagement = () => {
               <button
                 onClick={() => handleFilterChange(false)}
                 className={`px-3 py-1 rounded-md ${
-                  filterCompleted === false ? "bg-black text-white" : "bg-gray-100 hover:bg-gray-200"
+                  filterCompleted === false ? "bg-sky-500 text-white" : "bg-gray-100 hover:bg-gray-200"
                 }`}
               >
                 Upcoming
@@ -135,7 +136,7 @@ const OrganizerEventManagement = () => {
               <button
                 onClick={() => handleFilterChange(true)}
                 className={`px-3 py-1 rounded-md ${
-                  filterCompleted === true ? "bg-black text-white" : "bg-gray-100 hover:bg-gray-200"
+                  filterCompleted === true ? "bg-sky-500 text-white" : "bg-gray-100 hover:bg-gray-200"
                 }`}
               >
                 Completed
@@ -146,16 +147,13 @@ const OrganizerEventManagement = () => {
           {/* Events List */}
           <div className="bg-white rounded-lg shadow-sm overflow-hidden">
             {loading ? (
-              <div className="flex justify-center items-center h-64">
-                <Loader className="animate-spin h-8 w-8 text-gray-400" />
-                <span className="ml-2 text-gray-500">Loading events...</span>
-              </div>
+              <PageLoader title="Loading events…" subtitle="Fetching your events, please wait…" />
             ) : error ? (
               <div className="p-6 text-center text-red-500">
                 <p>{error}</p>
                 <button
                   onClick={fetchEvents}
-                  className="mt-4 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+                  className="mt-4 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
                 >
                   Try Again
                 </button>
@@ -169,7 +167,7 @@ const OrganizerEventManagement = () => {
                     ? `You don't have any ${filterCompleted ? "completed" : "upcoming"} events.`
                     : "You haven't created any events yet."}
                 </p>
-                <button onClick={handleAddEvent} className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800">
+                <button onClick={handleAddEvent} className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400">
                   Create Your First Event
                 </button>
               </div>
@@ -279,7 +277,7 @@ const OrganizerEventManagement = () => {
                           key={index + 1}
                           onClick={() => setCurrentPage(index + 1)}
                           className={`w-8 h-8 rounded-md ${
-                            currentPage === index + 1 ? "bg-black text-white" : "border hover:bg-gray-50"
+                            currentPage === index + 1 ? "bg-sky-500 text-white" : "border hover:bg-gray-50"
                           }`}
                         >
                           {index + 1}

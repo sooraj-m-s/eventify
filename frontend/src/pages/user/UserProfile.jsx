@@ -155,7 +155,7 @@ const UserProfile = () => {
                 <p className="mb-2 text-gray-700">Want to become an organizer? Click here.</p>
                 <button
                   onClick={() => navigate("/become_organizer")}
-                  className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+                  className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
                 >
                   Become an Organizer
                 </button>
@@ -164,8 +164,8 @@ const UserProfile = () => {
             {role === "organizer" && (
               <div className="mt-4">
                 <button
-                  onClick={() => navigate("/organizer/profile")}
-                  className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+                  onClick={() => navigate("/organizer/dashboard")}
+                  className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
                 >
                   Go to Organizer Dashboard
                 </button>

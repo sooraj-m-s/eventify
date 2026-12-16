@@ -1,10 +1,10 @@
 import { useState } from "react"
-import { Calendar, AlertCircle, Loader, X, CalendarIcon, MapPin, User, Users,
-        ToggleLeft, ToggleRight, Phone, IndianRupee } from "lucide-react"
+import { Calendar, AlertCircle, X, CalendarIcon, MapPin, User, Users, ToggleLeft, ToggleRight, Phone, IndianRupee } from "lucide-react"
 import axiosInstance from "@/utils/axiosInstance"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 
 
+import Spinner from "@/components/ui/Spinner"
 const AdminEventDetailsModal = ({ event, onClose, onEventUpdated }) => {
   const [updatingHoldStatus, setUpdatingHoldStatus] = useState(false)
   const [currentEvent, setCurrentEvent] = useState(event)
@@ -51,7 +51,7 @@ const AdminEventDetailsModal = ({ event, onClose, onEventUpdated }) => {
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center border-b p-4">
           <h2 className="text-xl font-bold">Event Details</h2>
@@ -125,7 +125,7 @@ const AdminEventDetailsModal = ({ event, onClose, onEventUpdated }) => {
                     className="flex items-center text-gray-700 hover:text-gray-900"
                   >
                     {updatingHoldStatus ? (
-                      <Loader className="h-5 w-5 animate-spin" />
+                      <Spinner size="md" />
                     ) : currentEvent.on_hold ? (
                       <ToggleLeft className="h-8 w-8 text-gray-400" />
                     ) : (

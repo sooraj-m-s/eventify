@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { ArrowUpRight, ArrowDownLeft, Search, ChevronLeft, ChevronRight, Calendar, Wallet } from "lucide-react"
 import ProfileSidebar from "./components/ProfileSidebar"
 import { getWalletTransactions } from "@/api/user"
+import PageLoader from "@/components/ui/PageLoader"
 
 
 const WalletPage = () => {
@@ -121,13 +122,11 @@ const WalletPage = () => {
           <h1 className="text-2xl font-bold mb-6">My Wallet</h1>
 
           {loading && !walletData ? (
-            <div className="bg-white rounded-lg shadow-md p-8 flex items-center justify-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
-            </div>
+            <PageLoader title="Loading wallet…" subtitle="Fetching your balance and transactions…" />
           ) : (
             <>
               {/* Wallet Balance Card */}
-              <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg shadow-md p-6 mb-6 text-white">
+              <div className="bg-gradient-to-r from-sky-600 to-cyan-500 rounded-lg shadow-md p-6 mb-6 text-white">
                 <div className="flex items-center">
                   <div className="bg-white/20 p-3 rounded-full">
                     <Wallet className="h-8 w-8 text-white" />

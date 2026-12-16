@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
-import { Search, Loader, Users, ChevronLeft, ChevronRight, Eye, X } from "lucide-react"
+import { Search, Users, ChevronLeft, ChevronRight, Eye, X } from "lucide-react"
 import OrganizerDetailModal from "./OrganizerDetailModal"
 import { getOrganizerDetails, getOrganizers } from "@/api/user"
 import defaultUser from "../../assets/images/default-user.png"
+import PageLoader from "@/components/ui/PageLoader"
 
 
+import Spinner from "@/components/ui/Spinner"
 const OrganizerListing = () => {
   const navigate = useNavigate()
   const [organizers, setOrganizers] = useState([])
@@ -136,7 +138,7 @@ const OrganizerListing = () => {
             />
             {isSearching && (
               <div className="absolute right-3 top-1/2 transform -translate-y-1/2 flex items-center gap-2">
-                <Loader className="h-4 w-4 animate-spin text-blue-500" />
+                <Spinner size="sm" className="text-blue-500" />
                 <span className="text-xs text-blue-500">Searching...</span>
               </div>
             )}
@@ -156,10 +158,7 @@ const OrganizerListing = () => {
 
       {/* Loading State */}
       {loading && (
-        <div className="flex flex-col items-center justify-center py-12">
-          <Loader className="h-8 w-8 animate-spin text-blue-500 mb-4" />
-          <p className="text-gray-600">Loading organizers...</p>
-        </div>
+        <PageLoader title="Loading organizers…" subtitle="Fetching event organizers, please wait…" />
       )}
 
       {/* Error State */}
@@ -227,7 +226,7 @@ const OrganizerListing = () => {
                   >
                     {loadingDetails === organizer.user_id ? (
                       <>
-                        <Loader className="h-4 w-4 animate-spin" />
+                        <Spinner size="sm" />
                         Loading...
                       </>
                     ) : (

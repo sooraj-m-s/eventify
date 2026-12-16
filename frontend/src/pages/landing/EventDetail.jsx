@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import { Calendar, Clock, MapPin, User, Loader, IndianRupee } from "lucide-react"
 import { useSelector } from "react-redux"
 import BookingModal from "@/components/home/BookingModal"
 import { getEventDetails } from "@/api/user"
+import PageLoader from "@/components/ui/PageLoader"
+import MapEmbed from "@/components/MapEmbed"
 
 
 const EventDetail = () => {
@@ -78,10 +80,7 @@ const EventDetail = () => {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center">
-          <Loader className="h-8 w-8 animate-spin text-gray-500" />
-          <p className="mt-2 text-gray-600">Loading event details...</p>
-        </div>
+        <PageLoader title="Loading event…" subtitle="Fetching event details, please wait…" />
       </div>
     )
   }
@@ -94,7 +93,7 @@ const EventDetail = () => {
           <p className="text-gray-600">{error}</p>
           <button
             onClick={() => navigate(-1)}
-            className="mt-4 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+            className="mt-4 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
           >
             Go Back
           </button>
@@ -111,7 +110,7 @@ const EventDetail = () => {
           <p className="text-gray-600">The event you're looking for doesn't exist or has been removed.</p>
           <button
             onClick={() => navigate("/")}
-            className="mt-4 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+            className="mt-4 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
           >
             Go Home
           </button>
@@ -186,7 +185,7 @@ const EventDetail = () => {
               <button
                 onClick={handleBookNow}
                 disabled={ticketsAvailable <= 0}
-                className="w-full py-3 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
+                className="w-full py-3 bg-sky-500 text-white rounded-md hover:bg-sky-400 disabled:bg-gray-400 disabled:cursor-not-allowed"
               >
                 {ticketsAvailable <= 0 ? "Sold Out" : "Book Now"}
               </button>
@@ -250,14 +249,7 @@ const EventDetail = () => {
                   </div>
                 </div>
               ) : (
-                <iframe
-                  title="Event Location"
-                  className="w-full h-full border-0"
-                  src={mapUrl}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
+                <MapEmbed title="Event Location" src={mapUrl} />
               )}
             </div>
 
@@ -272,7 +264,7 @@ const EventDetail = () => {
                 <button
                   onClick={handleBookNow}
                   disabled={ticketsAvailable <= 0}
-                  className="px-6 py-2 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed"
+                  className="px-6 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400 disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
                   Proceed With Booking
                 </button>

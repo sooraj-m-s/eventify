@@ -148,7 +148,7 @@ const AdminEventManagement = () => {
       <div className="flex flex-col md:flex-row min-h-screen bg-gray-50 pt-16">
         <Sidebar />
         <div className="flex-1 min-w-0 flex items-center justify-center">
-          <LoadingSpinner />
+          <LoadingSpinner title="Loading events…" subtitle="Fetching all events on the platform…" />
         </div>
       </div>
     )
@@ -165,7 +165,7 @@ const AdminEventManagement = () => {
             <p className="text-gray-600">{error}</p>
             <button
               onClick={() => fetchEvents()}
-              className="mt-4 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+              className="mt-4 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
             >
               Try Again
             </button>
@@ -203,7 +203,7 @@ const AdminEventManagement = () => {
                     id="status"
                     value={selectedStatus}
                     onChange={(e) => setSelectedStatus(e.target.value)}
-                    className="w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+                    className="w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500"
                   >
                     <option value="">All Statuses</option>
                     <option value="active">Active</option>
@@ -225,7 +225,7 @@ const AdminEventManagement = () => {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       ref={searchInputRef}
-                      className="w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black pl-10"
+                      className="w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 pl-10"
                     />
                     <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
                   </div>
@@ -244,7 +244,7 @@ const AdminEventManagement = () => {
             </div>
 
             {loading && (
-              <LoadingSpinner className="my-4" />
+              <LoadingSpinner title="Loading events…" subtitle="Fetching all events on the platform…" />
             )}
 
             {events.length === 0 && !loading ? (
@@ -252,7 +252,7 @@ const AdminEventManagement = () => {
                 <Calendar className="h-16 w-16 text-gray-400 mx-auto mb-4" />
                 <h2 className="text-xl font-bold text-gray-800 mb-2">No Events Found</h2>
                 <p className="text-gray-600 mb-6">No events match your current filters.</p>
-                <button onClick={handleReset} className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800">
+                <button onClick={handleReset} className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400">
                   Reset Filters
                 </button>
               </div>
@@ -405,7 +405,7 @@ const AdminEventManagement = () => {
                         disabled={loading}
                         className={`px-3 py-1 rounded-md text-sm ${
                           page === pageNum
-                            ? "bg-black text-white"
+                            ? "bg-sky-500 text-white"
                             : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
                         }`}
                       >

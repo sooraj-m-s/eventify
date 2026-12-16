@@ -1,13 +1,14 @@
-import { X, Calendar, Clock, MapPin, FileText, Loader, MessageSquare, Star, Edit2, CreditCard } from "lucide-react"
+import { X, Calendar, Clock, MapPin, FileText, MessageSquare, Star, Edit2, CreditCard } from "lucide-react"
 import { useState, useEffect, useMemo } from "react"
 import { useNavigate } from "react-router-dom"
 import CancellationConfirmationModal from "./CancellationConfirmationModal"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import ChatModal from "@/components/ChatModal"
 import { createReview, getSingleReview, startChatWithOrganizer, updateReview } from "@/api/user"
 import defaultEvent from "../../../assets/images/default-event.avif"
 
 
+import Spinner from "@/components/ui/Spinner"
 const UserBookingDetailsModal = ({
   booking,
   onClose,
@@ -157,7 +158,7 @@ const UserBookingDetailsModal = ({
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-6 border-b">
           <h2 className="text-2xl font-bold">Booking Details</h2>
@@ -222,7 +223,7 @@ const UserBookingDetailsModal = ({
                     >
                       {startingChat ? (
                         <>
-                          <Loader className="animate-spin h-4 w-4 mr-2" />
+                          <Spinner size="sm" className="mr-2" />
                           Starting...
                         </>
                       ) : (
@@ -318,7 +319,7 @@ const UserBookingDetailsModal = ({
 
                     {isLoadingReview ? (
                       <div className="flex justify-center py-4">
-                        <Loader className="h-6 w-6 animate-spin text-blue-500" />
+                        <Spinner size="lg" className="text-blue-500" />
                       </div>
                     ) : existingReview && !isEditingReview ? (
                       <div className="space-y-3">
@@ -401,7 +402,7 @@ const UserBookingDetailsModal = ({
                           >
                             {isSubmittingReview ? (
                               <>
-                                <Loader className="animate-spin h-4 w-4 mr-2" />
+                                <Spinner size="sm" className="mr-2" />
                                 {existingReview ? "Updating..." : "Submitting..."}
                               </>
                             ) : (
@@ -442,7 +443,7 @@ const UserBookingDetailsModal = ({
                   >
                     {cancellingId === booking.booking_id ? (
                       <>
-                        <Loader className="animate-spin h-4 w-4 mr-2" />
+                        <Spinner size="sm" className="mr-2" />
                         Cancelling...
                       </>
                     ) : (

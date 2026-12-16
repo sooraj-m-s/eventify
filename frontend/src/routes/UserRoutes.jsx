@@ -21,6 +21,7 @@ import AdvancedSearchEvents from '@/pages/landing/AdvancedSearchEvents'
 import OrganizerListing from '@/pages/landing/OrganizerListing'
 import About from '@/pages/landing/About'
 import Contact from '@/pages/landing/Contact'
+import Settings from '@/pages/user/Settings'
 
 
 const UserRoutes = () => {
@@ -36,6 +37,7 @@ const UserRoutes = () => {
                     <Route path="organizers/" element={<OrganizerListing />} />
                     <Route path="about/" element={<About />} />
                     <Route path="contact/" element={<Contact />} />
+                    <Route path="settings" element={<Settings />} />
 
                     {/* Auth Routes */}
                     <Route path="register" element={<UserPublicRoute><Register /></UserPublicRoute>} />

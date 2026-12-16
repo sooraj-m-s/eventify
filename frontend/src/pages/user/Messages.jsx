@@ -1,13 +1,15 @@
 import { useState, useEffect, useCallback, useRef } from "react"
-import { Search, MessageSquare, CheckCheck, Check, Loader } from "lucide-react"
+import { Search, MessageSquare, CheckCheck, Check } from "lucide-react"
 import { useSelector } from "react-redux"
 import { useNavigate, useSearchParams } from "react-router-dom"
 import axiosInstance from "@/utils/axiosInstance"
 import ProfileSidebar from "./components/ProfileSidebar"
 import ChatModal from "@/components/ChatModal"
 import defaultUser from "../../assets/images/default-user.png"
+import PageLoader from "@/components/ui/PageLoader"
 
 
+import Spinner from "@/components/ui/Spinner"
 const Messages = () => {
   const [chatRooms, setChatRooms] = useState([])
   const [loading, setLoading] = useState(true)
@@ -251,7 +253,7 @@ const Messages = () => {
                   {/* Search loading indicator */}
                   {searchLoading && (
                     <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
-                      <Loader className="animate-spin h-4 w-4 text-blue-500" />
+                      <Spinner size="sm" className="text-blue-500" />
                     </div>
                   )}
                 </div>
@@ -260,10 +262,7 @@ const Messages = () => {
               {/* Chat Rooms List */}
               <div className="bg-white rounded-lg shadow-sm overflow-hidden">
                 {loading && !isSearching ? (
-                  <div className="flex items-center justify-center p-12">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                    <span className="ml-3 text-gray-600">Loading conversations...</span>
-                  </div>
+                  <PageLoader title="Loading conversations…" subtitle="Fetching your messages, please wait…" />
                 ) : chatRooms.length === 0 ? (
                   <div className="flex flex-col items-center justify-center p-12 text-center">
                     <div className="bg-gray-100 p-4 rounded-full mb-4">
@@ -389,7 +388,7 @@ const Messages = () => {
                     {/* Load more only for non-search results */}
                     {!isSearching && loadingMore && (
                       <div className="flex items-center justify-center p-4 border-t">
-                        <Loader className="animate-spin h-5 w-5 text-blue-600 mr-2" />
+                        <Spinner size="md" className="text-blue-600 mr-2" />
                         <span className="text-sm text-gray-600">Loading more conversations...</span>
                       </div>
                     )}

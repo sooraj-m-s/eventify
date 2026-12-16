@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
-import { toast } from "sonner"
-import { Search, Plus, Edit, Loader2, Check, X } from "lucide-react"
+import { toast } from "@/utils/toast"
+import { Search, Plus, Edit, Check, X } from "lucide-react"
 import AddCategoryModal from "./components/AddCategoryModal"
 import EditCategoryModal from "./components/EditCategoryModal"
 import AdminHeader from "./components/AdminHeader"
@@ -8,6 +8,7 @@ import Sidebar from "./components/Sidebar"
 import { fetchCategoryList, updateCategoryStatus } from "@/api/admin"
 import LoadingSpinner from "./components/LoadingSpinner"
 
+import Spinner from "@/components/ui/Spinner"
 const PAGE_SIZE = 10
 
 
@@ -96,7 +97,7 @@ const CategoryManagement = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f0e8] flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <AdminHeader />
 
       <div className="flex flex-col md:flex-row flex-1 pt-16">
@@ -147,7 +148,7 @@ const CategoryManagement = () => {
                   {loading ? (
                     <tr>
                       <td colSpan="6">
-                        <LoadingSpinner />
+                        <LoadingSpinner title="Loading categories…" subtitle="Fetching event categories…" />
                       </td>
                     </tr>
                   ) : error ? (
@@ -191,7 +192,7 @@ const CategoryManagement = () => {
                             }`}
                           >
                             {updatingStatus === category.categoryId ? (
-                              <Loader2 className="h-3 w-3 animate-spin mr-1" />
+                              <Spinner size="xs" className="mr-1" />
                             ) : category.is_listed ? (
                               <Check className="h-3 w-3 mr-1" />
                             ) : (

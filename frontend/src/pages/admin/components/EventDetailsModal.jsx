@@ -12,7 +12,7 @@ const EventDetailsModal = ({ event, onClose, onSettleEvent }) => {
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-6 border-b">
           <h2 className="text-2xl font-bold">Event Details</h2>

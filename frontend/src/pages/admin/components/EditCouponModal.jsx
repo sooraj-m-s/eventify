@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import axiosInstance from "@/utils/axiosInstance"
+import Spinner from "@/components/ui/Spinner"
 
 
 const EditCouponModal = ({ isOpen, onClose, coupon, onSuccess }) => {
@@ -102,7 +103,7 @@ const EditCouponModal = ({ isOpen, onClose, coupon, onSuccess }) => {
   if (!isOpen || !coupon) return null
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold text-gray-900">Edit Coupon</h2>
@@ -240,7 +241,7 @@ const EditCouponModal = ({ isOpen, onClose, coupon, onSuccess }) => {
               disabled={loading}
               className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
             >
-              {loading ? "Updating..." : "Update Coupon"}
+              {loading ? <span className="inline-flex items-center justify-center gap-2"><Spinner size="sm" />Updating…</span> : "Update Coupon"}
             </button>
           </div>
         </form>

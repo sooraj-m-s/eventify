@@ -13,7 +13,7 @@ const ViewEventModal = ({ event, onClose }) => {
   }
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4 overflow-y-auto">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4 overflow-y-auto">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-6 border-b">
           <h2 className="text-2xl font-bold">Event Details</h2>
@@ -141,7 +141,7 @@ const ViewEventModal = ({ event, onClose }) => {
 
           {/* Close Button */}
           <div className="mt-8 flex justify-end">
-            <button onClick={onClose} className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800">
+            <button onClick={onClose} className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400">
               Close
             </button>
           </div>

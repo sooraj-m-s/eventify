@@ -1,7 +1,7 @@
 import axios from 'axios';
 import store from '../store/store';
 import { logout } from '../store/slices/authSlice';
-import { toast } from 'sonner';
+import { toast } from '@/utils/toast';
 
 
 const axiosInstance = axios.create({

@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from "react"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import AdminHeader from "./components/AdminHeader"
 import Sidebar from "./components/Sidebar"
-import { Loader2, Search, UserPlus, AlertTriangle } from "lucide-react"
+import { Search, UserPlus, AlertTriangle } from "lucide-react"
 import OrganizerRequestModal from "./components/OrganizerRequestModal"
 import { fetchUserList, getPendingOrganizerProfiles, updateUserBlockStatus } from "@/api/admin"
 import LoadingSpinner from "./components/LoadingSpinner"
 
 
+import Spinner from "@/components/ui/Spinner"
 // Confirmation Modal Component
 const ConfirmationModal = ({ isOpen, onClose, onConfirm, user, action, loading }) => {
   if (!isOpen) return null
@@ -16,7 +17,7 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, user, action, loading }
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50"
+        className="fixed inset-0 backdrop-blur-sm bg-black/30"
         onClick={onClose}
       />
       
@@ -54,7 +55,7 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, user, action, loading }
           >
             {loading ? (
               <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Spinner size="sm" className="mr-2" />
                 Processing...
               </>
             ) : (
@@ -194,7 +195,7 @@ const UserManagement = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f0e8] flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       <AdminHeader />
 
       <div className="flex flex-col md:flex-row flex-1 pt-16">
@@ -270,7 +271,7 @@ const UserManagement = () => {
                   {loading ? (
                     <tr>
                       <td colSpan="6">
-                        <LoadingSpinner />
+                        <LoadingSpinner title="Loading users…" subtitle="Fetching user accounts…" />
                       </td>
                     </tr>
                   ) : error ? (
@@ -319,7 +320,7 @@ const UserManagement = () => {
                           >
                             {updatingUserId === user.user_id ? (
                               <>
-                                <Loader2 className="h-3 w-3 mr-1 animate-spin" />
+                                <Spinner size="xs" className="mr-1" />
                                 Loading...
                               </>
                             ) : !user.is_blocked ? (

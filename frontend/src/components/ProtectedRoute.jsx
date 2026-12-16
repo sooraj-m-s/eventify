@@ -1,13 +1,14 @@
 import { Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import { toast } from 'sonner';
+import { toast } from '@/utils/toast';
+import PageLoader from '@/components/ui/PageLoader';
 
 
 const UserProtectedRoute = ({ children }) => {
   const { userRole, loading } = useSelector((state) => state.auth)
   
   if (loading) {
-    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+    return <div className="flex items-center justify-center h-screen"><PageLoader title="Loading Eventify…" /></div>;
   }
   if (!userRole) {
     if (location.pathname !== '/') {
@@ -24,7 +25,7 @@ const OrganizerProtectedRoute = ({ children }) => {
   const { userRole, loading } = useSelector((state) => state.auth)
   
   if (loading) {
-    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+    return <div className="flex items-center justify-center h-screen"><PageLoader title="Loading Eventify…" /></div>;
   }
   if (userRole !== 'organizer') {
     if (location.pathname !== '/') {
@@ -41,7 +42,7 @@ const AdminProtectedRoute = ({ children }) => {
   const { userRole, loading } = useSelector((state) => state.auth)
   
   if (loading) {
-    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+    return <div className="flex items-center justify-center h-screen"><PageLoader title="Loading Eventify…" /></div>;
   }
   if (userRole !== 'admin') {
     if (location.pathname !== '/') {

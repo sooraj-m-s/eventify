@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
-import { X, CheckCircle, XCircle, Loader2, AlertCircle, Eye } from "lucide-react"
+import { X, CheckCircle, XCircle, AlertCircle, Eye } from "lucide-react"
 import axiosInstance from "../../../utils/axiosInstance"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import LoadingSpinner from "./LoadingSpinner"
 
 
+import Spinner from "@/components/ui/Spinner"
 const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
   const [activeTab, setActiveTab] = useState("pending")
   const [profiles, setProfiles] = useState([])
@@ -153,7 +154,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-4">
           {loading ? (
-            <LoadingSpinner className="items-center h-40" />
+            <LoadingSpinner compact title="Loading requests…" />
           ) : error ? (
             <div className="text-center text-red-500 p-4">
               <AlertCircle className="h-8 w-8 mx-auto mb-2" />
@@ -305,7 +306,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
                     className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 disabled:bg-green-400 flex items-center"
                   >
                     {processingId === selectedProfile.id ? (
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      <Spinner size="sm" className="mr-2" />
                     ) : (
                       <CheckCircle className="h-4 w-4 mr-2" />
                     )}
@@ -328,7 +329,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
 
       {/* Rejection Form Modal */}
       {showRejectForm && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-6">
             <h3 className="text-lg font-medium mb-4">Reject Organizer Request</h3>
             <p className="mb-4 text-gray-600">
@@ -339,7 +340,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
               placeholder="Enter rejection reason..."
-              className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-black focus:border-black mb-4"
+              className="w-full p-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-sky-500 focus:border-sky-500 mb-4"
               rows={4}
             />
 
@@ -357,7 +358,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
               >
                 {processingId === selectedProfile?.id ? (
                   <span className="flex items-center">
-                    <Loader2 className="animate-spin h-4 w-4 mr-2" />
+                    <Spinner size="sm" className="mr-2" />
                     Rejecting...
                   </span>
                 ) : (
@@ -372,7 +373,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
       {/* Image Modal */}
       {showImageModal && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+          className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4"
           onClick={() => setShowImageModal(false)}
         >
           <div className="relative max-w-3xl max-h-[90vh] p-2 bg-white rounded-lg">

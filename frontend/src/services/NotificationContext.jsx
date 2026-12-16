@@ -1,5 +1,5 @@
 import { createContext, useState, useEffect, useContext } from "react"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import { useSelector } from "react-redux"
 import WebSocketInstance from "./websocketService"
 
@@ -58,11 +58,14 @@ export const NotificationProvider = ({ children }) => {
     setUnreadCount((prev) => prev + 1)
 
     toast(notification.message, {
-      onClick: () => {
-        if (notification.type === "new_event") {
-          window.location.href = `/event_detail/${notification.event_id}`
-        }
-      },
+      action: notification.type === "new_event"
+        ? {
+            label: "View Event",
+            onClick: () => {
+              window.location.href = `/event_detail/${notification.event_id}`
+            },
+          }
+        : undefined,
     })
   }
 

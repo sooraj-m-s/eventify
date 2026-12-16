@@ -3,9 +3,10 @@ import { loadStripe } from "@stripe/stripe-js"
 import { Elements } from "@stripe/react-stripe-js"
 import { createPaymentIntent } from "../services/paymentService"
 import StripePaymentForm from "./StripePaymentForm"
-import { Loader } from "lucide-react"
+import {  } from "lucide-react"
 
 
+import PageLoader from "@/components/ui/PageLoader"
 let stripePromise = null
 
 const PaymentWrapper = ({ bookingId, onPaymentSuccess, onPaymentError }) => {
@@ -51,10 +52,7 @@ const PaymentWrapper = ({ bookingId, onPaymentSuccess, onPaymentError }) => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center p-8">
-        <Loader className="h-8 w-8 animate-spin text-gray-500" />
-        <p className="mt-2 text-gray-600">Initializing payment...</p>
-      </div>
+      <PageLoader compact title="Initializing payment…" />
     )
   }
 

@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react"
 import { ArrowUpRight, ArrowDownLeft, Search, ChevronLeft, ChevronRight, Calendar, Wallet, Download } from "lucide-react"
 import OrganizerSidebar from "./components/OrganizerSidebar"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import WithdrawConfirmationModal from "./components/WithdrawConfirmationModal"
 import { Button } from "@/components/ui/button"
 import { fetchOrganizerWalletData, withdrawAllMoney } from "@/api/organizer"
+import PageLoader from "@/components/ui/PageLoader"
 
 
 const OrganizerWallet = () => {
@@ -153,9 +154,7 @@ const OrganizerWallet = () => {
           <h1 className="text-2xl font-bold mb-6">Organizer Wallet</h1>
 
           {loading && !walletData ? (
-            <div className="bg-white rounded-lg shadow-md p-8 flex items-center justify-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
-            </div>
+            <PageLoader title="Loading wallet…" subtitle="Fetching your balance and transactions…" />
           ) : (
             <>
               {/* Wallet Balance Card */}

@@ -8,6 +8,8 @@ import OrganizerBookings from "@/pages/organizer/OrganizerBookings"
 import NotFound from "@/pages/NotFound"
 import OrganizerWallet from "@/pages/organizer/OrganizerWallet"
 import OrganizerDashboard from "@/pages/organizer/OrganizerDashboard"
+import OrganizerSidebar from "@/pages/organizer/components/OrganizerSidebar"
+import Settings from "@/pages/user/Settings"
 
 
 const OrganizerRoutes = () => {
@@ -21,6 +23,7 @@ const OrganizerRoutes = () => {
                     <Route path="events" element={<OrganizerProtectedRoute><OrganizerEventManagement /></OrganizerProtectedRoute>} />
                     <Route path="bookings" element={<OrganizerProtectedRoute><OrganizerBookings /></OrganizerProtectedRoute>} />
                     <Route path="wallet" element={<OrganizerProtectedRoute><OrganizerWallet /></OrganizerProtectedRoute>} />
+                    <Route path="settings" element={<OrganizerProtectedRoute><Settings Sidebar={OrganizerSidebar} /></OrganizerProtectedRoute>} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </div>

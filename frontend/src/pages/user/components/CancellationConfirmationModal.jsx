@@ -1,4 +1,5 @@
 import { AlertTriangle, X } from "lucide-react"
+import Spinner from "@/components/ui/Spinner"
 
 
 const CancellationConfirmationModal = ({ booking, onConfirm, onCancel, isLoading }) => {
@@ -38,7 +39,7 @@ const CancellationConfirmationModal = ({ booking, onConfirm, onCancel, isLoading
               className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 disabled:bg-red-400"
               disabled={isLoading}
             >
-              {isLoading ? "Cancelling..." : "Yes, Cancel Booking"}
+              {isLoading ? <span className="inline-flex items-center justify-center gap-2"><Spinner size="sm" />Cancelling…</span> : "Yes, Cancel Booking"}
             </button>
           </div>
         </div>

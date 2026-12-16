@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { MapPin, Mail } from "lucide-react"
 import { useSelector } from "react-redux"
 import OrganizerSidebar from "./components/OrganizerSidebar"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import { fetchOrganizerProfile } from "@/api/organizer"
 import defaultUser from "../../assets/images/default-user.png"
 

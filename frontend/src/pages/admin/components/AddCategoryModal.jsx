@@ -1,9 +1,10 @@
 import { useState } from "react"
-import { X, Upload, Loader2 } from "lucide-react"
-import { toast } from "sonner"
+import { X, Upload } from "lucide-react"
+import { toast } from "@/utils/toast"
 import axiosInstance from "@/utils/axiosInstance"
 
 
+import Spinner from "@/components/ui/Spinner"
 const AddCategoryModal = ({ isOpen, onClose, onSuccess }) => {
   const [formData, setFormData] = useState({
     categoryName: "",
@@ -169,7 +170,7 @@ const AddCategoryModal = ({ isOpen, onClose, onSuccess }) => {
             >
               {loading ? (
                 <>
-                  <Loader2 className="animate-spin h-4 w-4 mr-2" />
+                  <Spinner size="sm" className="mr-2" />
                   {image ? "Uploading & Creating..." : "Creating..."}
                 </>
               ) : (

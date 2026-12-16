@@ -154,7 +154,7 @@ const EventSettlementPage = () => {
         {/* Events Table */}
         <div className="bg-white rounded-lg shadow-md overflow-hidden">
           {loading ? (
-            <LoadingSpinner />
+            <LoadingSpinner title="Loading settlements…" subtitle="Fetching events ready to settle…" />
           ) : events.length === 0 ? (
             <div className="p-8 text-center text-gray-500">
               <Calendar className="h-12 w-12 mx-auto mb-4 text-gray-400" />

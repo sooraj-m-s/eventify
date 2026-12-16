@@ -1,8 +1,8 @@
-// Standard admin content-loading spinner.
-const LoadingSpinner = ({ className = "p-8" }) => (
-  <div className={`flex justify-center ${className}`} role="status" aria-label="Loading">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900"></div>
-  </div>
+import PageLoader from "@/components/ui/PageLoader"
+
+// Admin content loader: the branded Eventify loader card.
+const LoadingSpinner = ({ title, subtitle, compact = false }) => (
+  <PageLoader title={title} subtitle={subtitle} compact={compact} />
 )
 
 export default LoadingSpinner

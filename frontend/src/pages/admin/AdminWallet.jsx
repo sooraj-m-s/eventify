@@ -175,7 +175,7 @@ const AdminWallet = () => {
 
           {/* Transactions Table */}
           {loading ? (
-            <LoadingSpinner />
+            <LoadingSpinner title="Loading wallet…" subtitle="Fetching your transactions…" />
           ) : transactions.length === 0 ? (
             <div className="p-8 text-center text-gray-500">
               <Wallet className="h-12 w-12 mx-auto mb-4 text-gray-400" />

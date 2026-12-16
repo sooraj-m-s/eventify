@@ -1,16 +1,23 @@
 import { useNavigate } from "react-router-dom"
-import { ChevronDown } from "lucide-react"
+import { useSelector } from "react-redux"
+import { ArrowRight, ChevronDown, Sparkles } from "lucide-react"
 
 
 const HeroSection = () => {
   const navigate = useNavigate()
+  const userRole = useSelector((state) => state.auth?.userRole)
 
   const handleExploreEvents = () => {
     navigate("/events")
   }
 
+  // Organizers go straight to their events; everyone else applies to host.
+  const handleHostEvent = () => {
+    navigate(userRole === "organizer" ? "/organizer/events" : "/become_organizer")
+  }
+
   return (
-    <div className="relative h-screen overflow-hidden">
+    <section className="relative min-h-[560px] h-[calc(100svh-4rem)] max-h-[860px] overflow-hidden bg-[#0a0a0b]">
       <video
         className="absolute inset-0 w-full h-full object-cover"
         src="https://res.cloudinary.com/dogt3mael/video/upload/v1794821475/event-hero-background_ttghie.mp4"
@@ -21,101 +28,63 @@ const HeroSection = () => {
         preload="auto"
       />
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/50"></div>
+      {/* Overlays: darken for legibility, fade into the page at the bottom */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/25" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f8fafc] to-transparent dark:from-[#0a0a0b]" />
 
       {/* Content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-white px-4">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-8 animate-fade-in transform translate-y-0 opacity-100 transition-all duration-1000 ease-out">
-          <span className="inline-block animate-pulse">Love</span>
-          <span className="inline-block mx-2">in</span>
-          <span className="inline-block animate-pulse animation-delay-200">Every</span>
-          <span className="inline-block mx-2">Detail,</span>
-          <span className="inline-block animate-pulse animation-delay-400">Planned</span>
-          <span className="inline-block mx-2">for</span>
-          <span className="inline-block animate-pulse animation-delay-600">You</span>
-        </h1>
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl hero-fade-up">
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-sky-200 backdrop-blur-sm sm:text-sm">
+            <Sparkles className="h-4 w-4 text-sky-400" />
+            Concerts · Conferences · Workshops
+          </span>
 
-        <button
-          onClick={handleExploreEvents}
-          className="mt-8 px-8 py-4 bg-white text-black font-semibold text-lg rounded-full hover:bg-gray-100 transition-all duration-300 hover:scale-105 transform animate-fade-in-delayed"
-        >
-          Explore Events
-        </button>
+          <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Discover &amp; Book{" "}
+            <span className="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">
+              Unforgettable
+            </span>{" "}
+            Events
+          </h1>
+
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
+            Find the experiences you love, grab your tickets in seconds, or host your own event
+            and reach thousands of attendees.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button
+              onClick={handleExploreEvents}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 px-7 py-3.5 text-base font-semibold text-white shadow-[0_0_30px_rgba(14,165,233,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-400"
+            >
+              Explore Events
+              <ArrowRight className="h-5 w-5" />
+            </button>
+            <button
+              onClick={handleHostEvent}
+              className="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10"
+            >
+              Host an Event
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Animated Down Arrows */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2">
-        <ChevronDown className="w-6 h-6 text-white animate-bounce-arrow" />
-        <ChevronDown className="w-6 h-6 text-white animate-bounce-arrow animation-delay-300" />
-        <ChevronDown className="w-6 h-6 text-white animate-bounce-arrow animation-delay-600" />
-        <ChevronDown className="w-6 h-6 text-white animate-bounce-arrow animation-delay-900" />
+      {/* Scroll hint */}
+      <div className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center sm:flex">
+        <ChevronDown className="h-6 w-6 animate-bounce text-white/70" />
       </div>
 
-      <style jsx>{`
-        .animation-delay-200 {
-          animation-delay: 0.2s;
+      <style>{`
+        @keyframes heroFadeUp {
+          from { opacity: 0; transform: translateY(24px); }
+          to { opacity: 1; transform: translateY(0); }
         }
-        .animation-delay-300 {
-          animation-delay: 0.3s;
-        }
-        .animation-delay-400 {
-          animation-delay: 0.4s;
-        }
-        .animation-delay-600 {
-          animation-delay: 0.6s;
-        }
-        
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes fadeInDelayed {
-          0% {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes bounceArrow {
-          0%, 20%, 50%, 80%, 100% {
-            transform: translateY(0);
-            opacity: 0.7;
-          }
-          40% {
-            transform: translateY(8px);
-            opacity: 1;
-          }
-          60% {
-            transform: translateY(4px);
-            opacity: 0.9;
-          }
-        }
-        h1 {
-          animation: fadeInUp 1.2s ease-out;
-        }
-        h1 span {
-          animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-        .animate-fade-in-delayed {
-          animation: fadeInDelayed 1s ease-out 1.5s both;
-        }
-        .animate-bounce-arrow {
-          animation: bounceArrow 2s ease-in-out infinite;
-        }
+        .hero-fade-up { animation: heroFadeUp 0.9s ease-out both; }
+        @media (prefers-reduced-motion: reduce) { .hero-fade-up { animation: none; } }
       `}</style>
-    </div>
+    </section>
   )
 }
 

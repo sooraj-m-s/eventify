@@ -2,12 +2,15 @@ import { useState, useEffect } from "react"
 import axiosInstance from "../../utils/axiosInstance"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 import defaultUser from "../../assets/images/default-user.png"
+import { useNavigate } from "react-router-dom"
+import SectionHeading from "./SectionHeading"
 
 
 const Organizers = () => {
   const [organizers, setOrganizers] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const fetchOrganizers = async () => {
@@ -30,13 +33,10 @@ const Organizers = () => {
   if (loading) {
     return (
       <div className="my-16">
-        <h2 className="text-2xl font-semibold mb-8 text-center relative">
-          <span className="relative z-10 bg-white px-4">Our Organizers</span>
-          <div className="absolute left-0 right-0 top-1/2 h-px bg-gray-300 z-0"></div>
-        </h2>
+        <SectionHeading eyebrow="Community" title="Our Organizers" />
         <div className="flex gap-4 overflow-hidden px-8">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="min-w-[200px] bg-gray-200 animate-pulse h-64 rounded-lg"></div>
+            <div key={i} className="min-w-[200px] h-64 animate-pulse rounded-2xl bg-gray-200 dark:bg-white/5"></div>
           ))}
         </div>
       </div>
@@ -46,21 +46,21 @@ const Organizers = () => {
   if (error) {
     return (
       <div className="my-16">
-        <h2 className="text-2xl font-semibold mb-8 text-center relative">
-          <span className="relative z-10 bg-white px-4">Our Organizers</span>
-          <div className="absolute left-0 right-0 top-1/2 h-px bg-gray-300 z-0"></div>
-        </h2>
-        <div className="text-red-500 text-center">{error}</div>
+        <SectionHeading eyebrow="Community" title="Our Organizers" />
+        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">{error}</div>
       </div>
     )
   }
 
   return (
     <div className="my-16 relative">
-      <h2 className="text-2xl font-semibold mb-8 text-center relative">
-        <span className="relative z-10 bg-white px-4">Our Organizers</span>
-        <div className="absolute left-0 right-0 top-1/2 h-px bg-gray-300 z-0"></div>
-      </h2>
+      <SectionHeading
+        eyebrow="Community"
+        title="Our Organizers"
+        subtitle="The people behind the best events"
+        actionLabel="View all"
+        onAction={() => navigate("/organizers")}
+      />
 
       <Carousel
         opts={{
@@ -72,9 +72,9 @@ const Organizers = () => {
         <CarouselContent>
           {organizers.length > 0 ? (
             organizers.map((organizer) => (
-              <CarouselItem key={organizer.id} className="sm:basis-1/2 md:basis-1/3 lg:basis-1/5">
-                <div className="p-1 cursor-pointer group">
-                  <div className="overflow-hidden rounded-lg h-64">
+              <CarouselItem key={organizer.id} className="basis-[70%] sm:basis-1/2 md:basis-1/3 lg:basis-1/5">
+                <div className="p-1 cursor-pointer group" onClick={() => navigate("/organizers")}>
+                  <div className="relative overflow-hidden rounded-2xl h-64 border border-gray-200 dark:border-white/10">
                     <img
                       src={organizer.user.profile_image || defaultUser}
                       alt={organizer.user.full_name}
@@ -84,14 +84,15 @@ const Organizers = () => {
                         e.target.src = defaultUser;
                       }}
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                    <h3 className="absolute inset-x-0 bottom-0 truncate p-3 text-base font-semibold text-white">{organizer.user.full_name}</h3>
                   </div>
-                  <h3 className="mt-2 text-center font-medium">{organizer.user.full_name}</h3>
                 </div>
               </CarouselItem>
             ))
           ) : (
             <CarouselItem>
-              <div className="p-1 text-center">Nothing to show</div>
+              <div className="p-1 text-center text-gray-500">Nothing to show</div>
             </CarouselItem>
           )}
         </CarouselContent>

@@ -1,14 +1,15 @@
 import { useState, useEffect, useRef } from "react"
-import { Calendar, Clock, AlertCircle, Loader, CheckCircle, XCircle, RefreshCw, Search, ChevronLeft,
-        ChevronRight, User, Eye, X, Mail, Phone, MapPin, CalendarIcon, IndianRupee, MessageSquare } from "lucide-react"
+import { Calendar, Clock, AlertCircle, CheckCircle, XCircle, RefreshCw, Search, ChevronLeft, ChevronRight, User, Eye, X, Mail, Phone, MapPin, CalendarIcon, IndianRupee, MessageSquare } from "lucide-react"
 import OrganizerSidebar from "./components/OrganizerSidebar"
 import ChatModal from "@/components/ChatModal"
-import { toast } from "sonner"
+import { toast } from "@/utils/toast"
 import { useNavigate } from "react-router-dom"
 import { fetchOrganizerBookings, startChatWithUser } from "@/api/organizer"
 import defaultUser from "../../assets/images/default-user.png"
+import PageLoader from "@/components/ui/PageLoader"
 
 
+import Spinner from "@/components/ui/Spinner"
 const OrganizerBookings = () => {
   const [bookings, setBookings] = useState([])
   const [loading, setLoading] = useState(true)
@@ -181,10 +182,7 @@ const OrganizerBookings = () => {
       <div className="flex flex-col md:flex-row min-h-screen">
         <OrganizerSidebar />
         <div className="flex-1 min-w-0 flex items-center justify-center">
-          <div className="flex flex-col items-center">
-            <Loader className="h-8 w-8 animate-spin text-gray-500" />
-            <p className="mt-2 text-gray-600">Loading bookings...</p>
-          </div>
+          <PageLoader title="Loading bookings…" subtitle="Fetching bookings for your events…" />
         </div>
       </div>
     )
@@ -204,7 +202,7 @@ const OrganizerBookings = () => {
             </p>
             <button
               onClick={() => navigate("/organizer/events")}
-              className="mt-6 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+              className="mt-6 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
             >
               Go to My Events
             </button>
@@ -225,7 +223,7 @@ const OrganizerBookings = () => {
             <p className="text-gray-600">{error}</p>
             <button
               onClick={() => fetchBookings()}
-              className="mt-4 px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800"
+              className="mt-4 px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400"
             >
               Try Again
             </button>
@@ -263,7 +261,7 @@ const OrganizerBookings = () => {
                     id="status"
                     value={selectedStatus}
                     onChange={(e) => setSelectedStatus(e.target.value)}
-                    className="w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black"
+                    className="w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500"
                   >
                     <option value="">All Statuses</option>
                     <option value="pending">Pending</option>
@@ -284,7 +282,7 @@ const OrganizerBookings = () => {
                       placeholder="Search by name or email"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full rounded-md border-gray-300 shadow-sm focus:border-black focus:ring-black pl-10"
+                      className="w-full rounded-md border-gray-300 shadow-sm focus:border-sky-500 focus:ring-sky-500 pl-10"
                     />
                     <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
                   </div>
@@ -305,9 +303,7 @@ const OrganizerBookings = () => {
             {/* Results Summary */}
 
             {loading && (
-              <div className="flex justify-center my-4">
-                <Loader className="h-6 w-6 animate-spin text-gray-500" />
-              </div>
+              <PageLoader title="Loading bookings…" subtitle="Fetching bookings for your events…" />
             )}
 
             {bookings.length === 0 && !loading ? (
@@ -315,7 +311,7 @@ const OrganizerBookings = () => {
                 <Calendar className="h-16 w-16 text-gray-400 mx-auto mb-4" />
                 <h2 className="text-xl font-bold text-gray-800 mb-2">No Bookings Found</h2>
                 <p className="text-gray-600 mb-6">No bookings match your current filters.</p>
-                <button onClick={handleReset} className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800">
+                <button onClick={handleReset} className="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-400">
                   Reset Filters
                 </button>
               </div>
@@ -452,7 +448,7 @@ const OrganizerBookings = () => {
                         disabled={loading}
                         className={`px-3 py-1 rounded-md text-sm ${
                           page === pageNum
-                            ? "bg-black text-white"
+                            ? "bg-sky-500 text-white"
                             : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50"
                         }`}
                       >
@@ -484,7 +480,7 @@ const OrganizerBookings = () => {
 
       {/* Client Details Modal */}
       {showModal && selectedBooking && (
-        <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 backdrop-blur-sm bg-black/30 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center border-b p-4">
               <h2 className="text-xl font-bold">Booking Details</h2>
@@ -520,7 +516,7 @@ const OrganizerBookings = () => {
                         >
                           {startingChat ? (
                             <>
-                              <Loader className="animate-spin h-4 w-4 mr-2" />
+                              <Spinner size="sm" className="mr-2" />
                               Starting...
                             </>
                           ) : (
