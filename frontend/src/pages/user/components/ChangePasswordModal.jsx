@@ -80,8 +80,8 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg w-full max-w-md">
+    <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-lg shadow-lg w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center p-4 border-b">
           <h2 className="text-xl font-semibold flex items-center">
             <Lock className="h-5 w-5 mr-2" />
@@ -175,7 +175,7 @@ const ChangePasswordModal = ({ isOpen, onClose }) => {
             {errors.confirm_password && <p className="text-red-500 text-sm mt-1">{errors.confirm_password}</p>}
           </div>
 
-          <div className="flex justify-end space-x-3 pt-4 border-t mt-6">
+          <div className="flex flex-wrap justify-end gap-3 pt-4 border-t mt-6">
             <button
               type="button"
               onClick={onClose}

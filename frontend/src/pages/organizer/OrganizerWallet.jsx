@@ -146,9 +146,9 @@ const OrganizerWallet = () => {
   const canWithdraw = walletData?.balance > 0
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-gray-50">
       <OrganizerSidebar />
-      <div className="flex-1 bg-gray-50 p-6">
+      <div className="flex-1 min-w-0 bg-gray-50 p-4 md:p-6">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-2xl font-bold mb-6">Organizer Wallet</h1>
 
@@ -159,8 +159,8 @@ const OrganizerWallet = () => {
           ) : (
             <>
               {/* Wallet Balance Card */}
-              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg shadow-md p-6 mb-6 text-white">
-                <div className="flex items-center justify-between">
+              <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg shadow-md p-4 sm:p-6 mb-6 text-white">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   {" "}
                   <div className="flex items-center">
                     <div className="bg-white/20 p-3 rounded-full">
@@ -310,7 +310,7 @@ const OrganizerWallet = () => {
 
                 {/* Pagination */}
                 {pagination.total_pages > 1 && (
-                  <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                  <div className="px-4 sm:px-6 py-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex-1 flex justify-between sm:hidden">
                       <button
                         onClick={() => handlePageChange(currentPage - 1)}

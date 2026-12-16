@@ -67,13 +67,13 @@ const EventDetailsModal = ({ event, onClose, onSettleEvent }) => {
                 </div>
                 <div className="ml-3">
                   <p className="font-medium">{event.hostedBy?.full_name}</p>
-                  <p className="text-sm text-gray-500">{event.hostedBy?.email}</p>
+                  <p className="text-sm text-gray-500 break-all">{event.hostedBy?.email}</p>
                 </div>
               </div>
 
               <div className="border-t border-gray-200 pt-4 mb-4">
                 <h4 className="font-medium text-lg mb-2">Event Stats</h4>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-gray-50 p-3 rounded-lg">
                     <p className="text-sm text-gray-500">Price per Ticket</p>
                     <p className="text-lg font-semibold">₹{event.pricePerTicket}</p>

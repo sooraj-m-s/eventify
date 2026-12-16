@@ -41,7 +41,27 @@ const OrganizerSidebar = () => {
   ]
 
   return (
-    <div className="w-64 bg-white min-h-screen p-6 flex flex-col border-r border-gray-200">
+    <>
+    {/* Mobile: horizontal tab bar */}
+    <nav className="md:hidden bg-white border-b border-gray-200 w-full overflow-x-auto">
+      <ul className="flex min-w-max px-2">
+        {menuItems.map((item) => (
+          <li key={item.name}>
+            <Link
+              to={item.path}
+              className={`flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap border-b-2 ${
+                isActive(item.path) ? "border-black text-black font-medium" : "border-transparent text-gray-600"
+              }`}
+            >
+              {item.icon}
+              {item.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div className="hidden md:flex w-64 shrink-0 bg-white min-h-screen p-6 flex-col border-r border-gray-200">
       {/* Profile Avatar */}
       <div className="flex flex-col items-center mb-8">
         <div className="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center text-xl font-semibold mb-4 overflow-hidden">
@@ -78,6 +98,7 @@ const OrganizerSidebar = () => {
         </ul>
       </nav>
     </div>
+    </>
   )
 }
 

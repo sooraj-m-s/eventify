@@ -98,11 +98,11 @@ const EventSettlementPage = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50 pt-16">
+    <div className="flex flex-col md:flex-row min-h-screen bg-gray-50 pt-16">
       <Sidebar />
-      <div className="flex-1 p-20">
+      <div className="flex-1 min-w-0 p-4 md:p-20">
         {/* Filter Buttons */}
-        <div className="mb-6 flex space-x-4">
+        <div className="mb-6 flex flex-wrap gap-2 sm:gap-4">
           <button
             onClick={() => setActiveTab("ready")}
             className={`px-4 py-2 rounded-md font-medium ${
@@ -267,7 +267,7 @@ const EventSettlementPage = () => {
               </div>
 
               {/* Pagination */}
-              <div className="px-6 py-3 flex items-center justify-between border-t border-gray-200">
+              <div className="px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200">
                 <div className="flex-1 flex justify-between sm:hidden">
                   <button
                     onClick={() => handlePageChange(pagination.currentPage - 1)}

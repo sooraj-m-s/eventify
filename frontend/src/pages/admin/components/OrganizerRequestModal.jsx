@@ -206,7 +206,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
                             <div className="text-sm font-medium text-gray-900">
                               {profile.user?.full_name || "Unknown User"}
                             </div>
-                            <div className="text-sm text-gray-500">{profile.user?.email}</div>
+                            <div className="text-sm text-gray-500 break-all">{profile.user?.email}</div>
                           </div>
                         </div>
                       </td>
@@ -232,7 +232,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
 
       {/* Detail Modal */}
       {showDetailModal && selectedProfile && (
-        <div className="fixed inset-0 backdrop-blur-sm bg-black/50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 backdrop-blur-sm bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl p-6 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-medium">Organizer Request Details</h3>
@@ -257,7 +257,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
                 </div>
                 <div>
                   <h4 className="text-lg font-medium">{selectedProfile.user?.full_name || "Unknown User"}</h4>
-                  <p className="text-gray-500">{selectedProfile.user?.email}</p>
+                  <p className="text-gray-500 break-all">{selectedProfile.user?.email}</p>
                 </div>
               </div>
 
@@ -298,7 +298,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
 
               {/* Action Buttons */}
               {activeTab === "pending" && (
-                <div className="flex justify-end space-x-3 pt-4 border-t">
+                <div className="flex flex-wrap justify-end gap-3 pt-4 border-t">
                   <button
                     onClick={() => handleApprove(selectedProfile.id)}
                     disabled={processingId === selectedProfile.id}
@@ -328,7 +328,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
 
       {/* Rejection Form Modal */}
       {showRejectForm && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-6">
             <h3 className="text-lg font-medium mb-4">Reject Organizer Request</h3>
             <p className="mb-4 text-gray-600">
@@ -343,7 +343,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
               rows={4}
             />
 
-            <div className="flex justify-end space-x-3">
+            <div className="flex flex-wrap justify-end gap-3">
               <button
                 onClick={() => setShowRejectForm(false)}
                 className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50"
@@ -372,7 +372,7 @@ const OrganizerRequestModal = ({ isOpen, onClose, refreshData }) => {
       {/* Image Modal */}
       {showImageModal && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
           onClick={() => setShowImageModal(false)}
         >
           <div className="relative max-w-3xl max-h-[90vh] p-2 bg-white rounded-lg">

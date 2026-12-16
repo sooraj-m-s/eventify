@@ -48,7 +48,7 @@ const NotificationBell = () => {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-white rounded-md shadow-xl overflow-hidden z-50">
+        <div className="fixed left-3 right-3 top-16 sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-md shadow-xl overflow-hidden z-50">
           <div className="py-2">
             <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
               <h3 className="text-sm font-semibold text-gray-700">Notifications</h3>

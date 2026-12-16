@@ -34,15 +34,15 @@ const OrganizerDetailModal = ({ organizer, isOpen, onClose, onViewEvents, averag
     <div className="fixed inset-0 backdrop-blur-sm bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-6 border-b">
-          <h2 className="text-2xl font-bold text-gray-900">Organizer Details</h2>
+        <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-4 sm:p-6 border-b">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Organizer Details</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-700 transition-colors">
             <X className="h-6 w-6" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {/* Profile Section */}
           <div className="flex flex-col md:flex-row md:items-center gap-6 mb-8">
             {/* Profile Image */}
@@ -70,7 +70,7 @@ const OrganizerDetailModal = ({ organizer, isOpen, onClose, onViewEvents, averag
               {/* Rating Section */}
               {averageRating !== null && averageRating !== undefined && (
                 <div className="flex items-center justify-center md:justify-start mb-3">
-                  <div className="flex items-center space-x-2">
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1">
                     <div className="flex items-center space-x-1">{renderStars(averageRating)}</div>
                     <span className="text-lg font-semibold text-gray-700">{averageRating.toFixed(1)}</span>
                     <span className="text-sm text-gray-500">
@@ -95,13 +95,13 @@ const OrganizerDetailModal = ({ organizer, isOpen, onClose, onViewEvents, averag
           </div>
 
           {/* Contact Information */}
-          <div className="bg-gray-50 rounded-lg p-6 mb-6">
+          <div className="bg-gray-50 rounded-lg p-4 sm:p-6 mb-6">
             <h4 className="text-lg font-semibold text-gray-900 mb-4">Contact Information</h4>
 
             <div className="space-y-3">
               <div className="flex items-center text-gray-700">
-                <Mail size={18} className="mr-3 text-gray-500" />
-                <span>{organizer.user.email}</span>
+                <Mail size={18} className="mr-3 text-gray-500 shrink-0" />
+                <span className="break-all min-w-0">{organizer.user.email}</span>
               </div>
 
               {organizer.user.mobile && (
@@ -115,7 +115,7 @@ const OrganizerDetailModal = ({ organizer, isOpen, onClose, onViewEvents, averag
 
           {/* About Section */}
           {organizer.about && (
-            <div className="bg-blue-50 rounded-lg p-6 mb-6">
+            <div className="bg-blue-50 rounded-lg p-4 sm:p-6 mb-6">
               <h4 className="text-lg font-semibold text-gray-900 mb-3">About</h4>
               <p className="text-gray-700 leading-relaxed">{organizer.about}</p>
             </div>

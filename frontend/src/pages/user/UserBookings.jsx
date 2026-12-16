@@ -191,9 +191,9 @@ const UserBookings = () => {
 
   if (loading) {
     return (
-      <div className="flex h-screen">
+      <div className="flex flex-col md:flex-row min-h-screen md:h-screen">
         <ProfileSidebar />
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 min-w-0 flex items-center justify-center">
           <div className="flex flex-col items-center">
             <Loader className="h-8 w-8 animate-spin text-gray-500" />
             <p className="mt-2 text-gray-600">Loading your bookings...</p>
@@ -205,9 +205,9 @@ const UserBookings = () => {
 
   if (error) {
     return (
-      <div className="flex h-screen">
+      <div className="flex flex-col md:flex-row min-h-screen md:h-screen">
         <ProfileSidebar />
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 min-w-0 flex items-center justify-center">
           <div className="text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Error</h2>
@@ -225,9 +225,9 @@ const UserBookings = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-gray-50">
       <ProfileSidebar />
-      <div className="flex-1 p-8">
+      <div className="flex-1 min-w-0 p-4 md:p-8">
         <div className="max-w-4xl mx-auto">
           <div className="flex justify-between items-center mb-6">
             <h1 className="text-2xl font-bold">My Bookings</h1>
@@ -268,9 +268,9 @@ const UserBookings = () => {
                         }}
                       />
                     </div>
-                    <div className="p-6 md:w-3/4">
-                      <div className="flex justify-between items-start mb-4">
-                        <h2 className="text-xl font-bold">{booking.event.title}</h2>
+                    <div className="p-4 sm:p-6 md:w-3/4">
+                      <div className="flex justify-between items-start gap-3 mb-4">
+                        <h2 className="text-lg sm:text-xl font-bold break-words min-w-0">{booking.event.title}</h2>
                         {getStatusBadge(booking.payment_status)}
                       </div>
 
@@ -297,7 +297,7 @@ const UserBookings = () => {
                         </div>
                       </div>
 
-                      <div className="flex justify-between items-center">
+                      <div className="flex flex-wrap justify-between items-center gap-3">
                         <div className="text-sm text-gray-500">Booked on {formatDate(booking.booking_date)}</div>
                         <div className="flex gap-2">
                           {/* Quick Download Button */}
@@ -318,7 +318,7 @@ const UserBookings = () => {
                           {/* View Details Button */}
                           <button
                             onClick={() => handleViewBooking(booking)}
-                            className="flex items-center px-4 py-2 bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200"
+                            className="flex items-center px-4 py-2 bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200 whitespace-nowrap"
                           >
                             <Eye className="h-4 w-4 mr-2" />
                             View Details

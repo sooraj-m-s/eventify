@@ -16,7 +16,29 @@ const ProfileSidebar = () => {
   ]
 
   return (
-    <div className="w-64 bg-white shadow-md flex flex-col h-screen">
+    <>
+    {/* Mobile: horizontal tab bar */}
+    <nav className="md:hidden bg-white shadow-sm border-b w-full overflow-x-auto">
+      <ul className="flex min-w-max px-2">
+        {navItems.map((item) => (
+          <li key={item.name}>
+            <Link
+              to={item.path}
+              className={`flex items-center gap-2 px-4 py-3 text-sm whitespace-nowrap border-b-2 ${
+                location.pathname === item.path
+                  ? "border-black text-black font-medium"
+                  : "border-transparent text-gray-600"
+              }`}
+            >
+              {item.icon}
+              {item.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div className="hidden md:flex w-64 shrink-0 bg-white shadow-md flex-col min-h-screen">
       {/* User Info */}
       <div className="p-6 border-b">
         <div className="flex items-center">
@@ -59,6 +81,7 @@ const ProfileSidebar = () => {
         </ul>
       </nav>
     </div>
+    </>
   )
 }
 

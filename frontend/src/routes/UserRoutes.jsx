@@ -20,6 +20,7 @@ import Messages from '@/pages/user/Messages'
 import AdvancedSearchEvents from '@/pages/landing/AdvancedSearchEvents'
 import OrganizerListing from '@/pages/landing/OrganizerListing'
 import About from '@/pages/landing/About'
+import Contact from '@/pages/landing/Contact'
 
 
 const UserRoutes = () => {
@@ -34,6 +35,7 @@ const UserRoutes = () => {
                     <Route path="event_detail/:eventId" element={<EventDetail />} />
                     <Route path="organizers/" element={<OrganizerListing />} />
                     <Route path="about/" element={<About />} />
+                    <Route path="contact/" element={<Contact />} />
 
                     {/* Auth Routes */}
                     <Route path="register" element={<UserPublicRoute><Register /></UserPublicRoute>} />

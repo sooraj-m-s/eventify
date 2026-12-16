@@ -58,9 +58,9 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-black text-white p-4 fixed top-0 left-0 right-0 z-50 shadow-md">
-      <div className="flex justify-between items-center">
-        <div className="flex items-center space-x-4">
+    <header className="bg-black text-white px-3 py-4 sm:p-4 fixed top-0 left-0 right-0 z-50 shadow-md">
+      <div className="flex justify-between items-center gap-2">
+        <div className="flex items-center space-x-3 sm:space-x-4 shrink-0">
           <Link to="/" className="text-xl font-bold">Eventify</Link>
           <button
             className="md:hidden text-white focus:outline-none"
@@ -83,7 +83,7 @@ const Header = () => {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 sm:space-x-4 min-w-0">
           <NotificationBell />
           {userId ? (
             <div className="relative" ref={dropdownRef}>
@@ -152,16 +152,16 @@ const Header = () => {
               )}
             </div>
           ) : (
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               <button
                 onClick={() => navigate("/login")}
-                className="bg-transparent border border-white text-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition-colors duration-300"
+                className="bg-transparent border border-white text-white px-2.5 py-1.5 text-sm sm:text-base sm:px-4 sm:py-2 rounded-md whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-300"
               >
                 Login
               </button>
               <button
                 onClick={() => navigate("/register")}
-                className="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition-colors duration-300 font-medium"
+                className="bg-white text-black px-2.5 py-1.5 text-sm sm:text-base sm:px-4 sm:py-2 rounded-md whitespace-nowrap hover:bg-gray-200 transition-colors duration-300 font-medium"
               >
                 Sign Up
               </button>

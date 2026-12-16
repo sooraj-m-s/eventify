@@ -220,10 +220,10 @@ const Messages = () => {
 
   return (
     <>
-      <div className="flex min-h-screen bg-gray-50">
+      <div className="flex flex-col md:flex-row min-h-screen bg-gray-50">
         <ProfileSidebar />
 
-        <div className="flex-1 bg-gray-50 flex flex-col">
+        <div className="flex-1 min-w-0 bg-gray-50 flex flex-col">
           {/* Header */}
           <div className="bg-white shadow-sm border-b px-6 py-4 flex-shrink-0">
             <div className="max-w-4xl mx-auto">

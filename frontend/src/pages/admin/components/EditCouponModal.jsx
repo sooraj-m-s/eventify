@@ -142,7 +142,7 @@ const EditCouponModal = ({ isOpen, onClose, coupon, onSuccess }) => {
             <p className="text-sm text-gray-500 mt-1">Organizer cannot be changed</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="discount_amount" className="block text-sm font-medium text-gray-700 mb-1">
                 Discount Amount *
@@ -180,7 +180,7 @@ const EditCouponModal = ({ isOpen, onClose, coupon, onSuccess }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="valid_from" className="block text-sm font-medium text-gray-700 mb-1">
                 Valid From *

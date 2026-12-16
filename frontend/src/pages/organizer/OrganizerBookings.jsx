@@ -178,9 +178,9 @@ const OrganizerBookings = () => {
 
   if (loading && page === 1) {
     return (
-      <div className="flex min-h-screen">
+      <div className="flex flex-col md:flex-row min-h-screen">
         <OrganizerSidebar />
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 min-w-0 flex items-center justify-center">
           <div className="flex flex-col items-center">
             <Loader className="h-8 w-8 animate-spin text-gray-500" />
             <p className="mt-2 text-gray-600">Loading bookings...</p>
@@ -192,9 +192,9 @@ const OrganizerBookings = () => {
 
   if (!error && !hasEvents) {
     return (
-      <div className="flex min-h-screen">
+      <div className="flex flex-col md:flex-row min-h-screen">
         <OrganizerSidebar />
-        <div className="flex-1 flex items-center justify-center p-8">
+        <div className="flex-1 min-w-0 flex items-center justify-center p-4 md:p-8">
           <div className="text-center max-w-md">
             <Calendar className="h-16 w-16 text-gray-400 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-800 mb-2">No events yet</h2>
@@ -216,9 +216,9 @@ const OrganizerBookings = () => {
 
   if (error && bookings.length === 0) {
     return (
-      <div className="flex min-h-screen">
+      <div className="flex flex-col md:flex-row min-h-screen">
         <OrganizerSidebar />
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 min-w-0 flex items-center justify-center">
           <div className="text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Error</h2>
@@ -236,12 +236,12 @@ const OrganizerBookings = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-gray-50">
       <OrganizerSidebar />
-      <div className="flex-1">
-        <div className="p-8 pb-16">
+      <div className="flex-1 min-w-0">
+        <div className="p-4 md:p-8 pb-16">
           <div className="max-w-6xl mx-auto">
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
               <h1 className="text-2xl font-bold">Client Bookings</h1>
               <button
                 onClick={() => fetchBookings()}
@@ -320,7 +320,7 @@ const OrganizerBookings = () => {
                 </button>
               </div>
             ) : (
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+              <div className="bg-white rounded-lg shadow-sm overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>

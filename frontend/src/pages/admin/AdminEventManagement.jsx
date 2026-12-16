@@ -145,9 +145,9 @@ const AdminEventManagement = () => {
 
   if (loading && !hasLoaded) {
     return (
-      <div className="flex min-h-screen bg-gray-50 pt-16">
+      <div className="flex flex-col md:flex-row min-h-screen bg-gray-50 pt-16">
         <Sidebar />
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 min-w-0 flex items-center justify-center">
           <LoadingSpinner />
         </div>
       </div>
@@ -156,9 +156,9 @@ const AdminEventManagement = () => {
 
   if (error && events.length === 0) {
     return (
-      <div className="flex min-h-screen bg-gray-50 pt-16">
+      <div className="flex flex-col md:flex-row min-h-screen bg-gray-50 pt-16">
         <Sidebar />
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 min-w-0 flex items-center justify-center">
           <div className="text-center">
             <AlertCircle className="h-12 w-12 text-red-500 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Error</h2>
@@ -176,12 +176,12 @@ const AdminEventManagement = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50 pt-16">
+    <div className="flex flex-col md:flex-row min-h-screen bg-gray-50 pt-16">
       <Sidebar />
-      <div className="flex-1 pt-12">
-        <div className="p-8 pb-16">
+      <div className="flex-1 min-w-0 md:pt-12">
+        <div className="p-4 md:p-8 pb-16">
           <div className="max-w-6xl mx-auto">
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
               <h1 className="text-2xl font-bold">Event Management</h1>
               <button
                 onClick={() => fetchEvents()}
@@ -257,7 +257,7 @@ const AdminEventManagement = () => {
                 </button>
               </div>
             ) : (
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+              <div className="bg-white rounded-lg shadow-sm overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>

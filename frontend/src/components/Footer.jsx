@@ -113,7 +113,7 @@ const Footer = () => {
             <h3 className="font-medium text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <a href="/" className="hover:underline">
+                <a href="/about" className="hover:underline">
                   About Us
                 </a>
               </li>
@@ -123,7 +123,7 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="/" className="hover:underline">
+                <a href="/contact" className="hover:underline">
                   Contact Us
                 </a>
               </li>

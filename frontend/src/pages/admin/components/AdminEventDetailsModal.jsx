@@ -154,7 +154,7 @@ const AdminEventDetailsModal = ({ event, onClose, onEventUpdated }) => {
                   </div>
                   <div>
                     <h4 className="text-lg font-medium">{currentEvent.hostedBy.full_name}</h4>
-                    <p className="text-gray-500">{currentEvent.hostedBy.email}</p>
+                    <p className="text-gray-500 break-all">{currentEvent.hostedBy.email}</p>
                   </div>
                 </div>
 

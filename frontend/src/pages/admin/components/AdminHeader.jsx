@@ -26,7 +26,7 @@ const AdminHeader = () => {
   };
 
   return (
-    <header className="bg-[#f5f0e8] py-4 px-6 flex justify-between items-center fixed top-0 left-0 right-0 z-50 shadow-md">
+    <header className="bg-[#f5f0e8] py-4 px-4 sm:px-6 flex justify-between items-center fixed top-0 left-0 right-0 z-50 shadow-md">
       {/* Social Media Icons */}
       <div className="flex space-x-4">
         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

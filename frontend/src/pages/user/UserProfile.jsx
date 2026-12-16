@@ -89,7 +89,7 @@ const UserProfile = () => {
           <div className="space-y-4">
             <div>
               <p className="text-sm text-gray-500">Email</p>
-              <p className="font-medium">{profile?.email}</p>
+              <p className="font-medium break-all">{profile?.email}</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">Status</p>
@@ -108,7 +108,7 @@ const UserProfile = () => {
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-gray-50">
       <ProfileSidebar />
-      <div className="flex-1 p-6">
+      <div className="flex-1 min-w-0 p-4 md:p-6">
         <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-sm overflow-hidden">
           <div className="flex justify-between items-center p-6 border-b">
             <h1 className="text-2xl font-semibold">Profile</h1>

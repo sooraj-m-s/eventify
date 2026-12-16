@@ -215,14 +215,14 @@ const BookingModal = ({ event, onClose, user }) => {
   return (
     <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-6 border-b">
-          <h2 className="text-2xl font-bold">Book Tickets</h2>
+        <div className="sticky top-0 bg-white z-10 flex justify-between items-center p-4 sm:p-6 border-b">
+          <h2 className="text-xl sm:text-2xl font-bold">Book Tickets</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-700">
             <X className="h-6 w-6" />
           </button>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Event Details */}
             <div>
@@ -239,7 +239,7 @@ const BookingModal = ({ event, onClose, user }) => {
                     />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold">{event.title}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold break-words">{event.title}</h3>
                   <p className="text-gray-600">{event.category_name}</p>
                 </div>
               </div>
@@ -310,7 +310,7 @@ const BookingModal = ({ event, onClose, user }) => {
 
             {/* Order Summary */}
             <div>
-              <div className="bg-gray-50 rounded-lg p-6">
+              <div className="bg-gray-50 rounded-lg p-4 sm:p-6">
                 <h3 className="text-xl font-bold mb-6">Order Summary</h3>
 
                 <div className="space-y-4 mb-6">
@@ -352,12 +352,12 @@ const BookingModal = ({ event, onClose, user }) => {
                               value={couponCode}
                               onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                               placeholder="Enter coupon code"
-                              className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
+                              className="flex-1 min-w-0 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
                             />
                             <button
                               onClick={handleManualCouponApply}
                               disabled={couponLoading || !couponCode.trim()}
-                              className="px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+                              className="shrink-0 px-4 py-2 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
                             >
                               {couponLoading ? <Loader className="h-4 w-4 animate-spin" /> : "Apply"}
                             </button>

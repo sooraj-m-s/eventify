@@ -114,9 +114,9 @@ const WalletPage = () => {
   )
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-gray-50">
       <ProfileSidebar />
-      <div className="flex-1 bg-gray-50 p-6">
+      <div className="flex-1 min-w-0 bg-gray-50 p-4 md:p-6">
         <div className="max-w-5xl mx-auto">
           <h1 className="text-2xl font-bold mb-6">My Wallet</h1>
 
@@ -240,7 +240,7 @@ const WalletPage = () => {
 
                 {/* Pagination */}
                 {pagination.total_pages > 1 && (
-                  <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                  <div className="px-4 sm:px-6 py-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex-1 flex justify-between sm:hidden">
                       <button
                         onClick={() => handlePageChange(currentPage - 1)}

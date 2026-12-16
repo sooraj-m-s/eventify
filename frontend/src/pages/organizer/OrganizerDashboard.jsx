@@ -191,10 +191,10 @@ const OrganizerDashboard = () => {
   }
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row min-h-screen md:h-screen bg-gray-50">
       <OrganizerSidebar />
 
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 min-w-0 overflow-auto">
         <div className="p-8">
           <div className="max-w-7xl mx-auto">
             {/* Header */}

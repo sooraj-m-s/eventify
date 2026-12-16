@@ -92,13 +92,13 @@ const OrganizerEventManagement = () => {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row min-h-screen bg-gray-50">
       <OrganizerSidebar />
 
-      <div className="flex-1 p-6">
+      <div className="flex-1 min-w-0 p-4 md:p-6">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
-          <div className="flex justify-between items-center mb-6">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
             <h1 className="text-2xl font-bold">My Events</h1>
             <button
               onClick={handleAddEvent}
@@ -111,7 +111,7 @@ const OrganizerEventManagement = () => {
 
           {/* Filters */}
           <div className="bg-white rounded-lg shadow-sm p-4 mb-6">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
               <div className="flex items-center gap-2">
                 <Filter size={16} />
                 <span className="font-medium">Filter:</span>
@@ -262,7 +262,7 @@ const OrganizerEventManagement = () => {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="px-6 py-4 flex items-center justify-between border-t border-gray-200">
+                  <div className="px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200">
                     <div className="text-sm text-gray-500">
                       Showing {events.length} of {totalEvents} events
                     </div>

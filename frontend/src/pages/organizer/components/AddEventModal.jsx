@@ -387,7 +387,7 @@ const AddEventModal = ({ onClose, onEventAdded }) => {
           </div>
 
           {/* Submit Buttons */}
-          <div className="flex justify-end space-x-4 pt-4 border-t">
+          <div className="flex flex-wrap justify-end gap-4 pt-4 border-t">
             <button
               type="button"
               onClick={onClose}

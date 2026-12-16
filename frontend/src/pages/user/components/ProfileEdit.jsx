@@ -69,7 +69,7 @@ const ProfileEdit = React.memo(({ isVisible, initialFormData, profile, onSubmit,
     if (!isVisible || loading) return null;
 
     return (
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-6">
             {/* Profile Image Upload */}
             <div className="flex flex-col items-center vadisabled:bg-gray-400mb-6">
                 <div className="relative">
@@ -179,26 +179,26 @@ const ProfileEdit = React.memo(({ isVisible, initialFormData, profile, onSubmit,
                 </div>
             </div>
 
-            <div className="flex justify-between space-x-4 pt-4 border-t">
+            <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-4 border-t">
                 <button
                     type="button"
                     onClick={() => setIsPasswordModalOpen(true)}
-                    className="px-4 py-2 bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200 flex items-center"
+                    className="px-4 py-2 bg-gray-100 text-gray-800 rounded-md hover:bg-gray-200 flex items-center justify-center whitespace-nowrap"
                 >
                     <Lock className="h-4 w-4 mr-2" />
                     Change Password
                 </button>
-                <div className="flex space-x-4">
+                <div className="flex gap-3">
                     <button
                         type="button"
                         onClick={() => setIsEditing(false)}
-                        className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+                        className="flex-1 sm:flex-none px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50 whitespace-nowrap"
                     >
                         Cancel
                     </button>
                     <button
                         type="submit"
-                        className="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-400"
+                        className="flex-1 sm:flex-none px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 disabled:bg-gray-400 whitespace-nowrap"
                         disabled={loading || imageUploading}
                     >
                         {loading ? "Saving..." : "Save Changes"}

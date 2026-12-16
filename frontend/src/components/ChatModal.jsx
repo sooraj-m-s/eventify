@@ -493,7 +493,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
                 <img
                   src={message.media_url || "/placeholder.svg"}
                   alt={message.media_filename || "Shared image"}
-                  className="max-w-[300px] max-h-[250px] rounded-lg cursor-pointer hover:opacity-90 transition-opacity object-cover"
+                  className="max-w-full sm:max-w-[300px] max-h-[250px] rounded-lg cursor-pointer hover:opacity-90 transition-opacity object-cover"
                   onClick={() => window.open(message.media_url, "_blank")}
                   onError={(e) => {
                     console.error("Image failed to load:", message.media_url)
@@ -503,7 +503,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
                 />
 
                 {/* Fallback for broken images */}
-                <div className="max-w-[300px] bg-gray-100 rounded-lg p-4 text-center hidden">
+                <div className="max-w-full sm:max-w-[300px] bg-gray-100 rounded-lg p-4 text-center hidden">
                   <ImageIcon className="h-8 w-8 text-gray-400 mx-auto mb-2" />
                   <p className="text-sm text-gray-500">Image failed to load</p>
                   <button
@@ -541,7 +541,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
                 </div>
               </div>
             ) : (
-              <div className="max-w-[300px] bg-gray-100 rounded-lg p-4 text-center">
+              <div className="max-w-full sm:max-w-[300px] bg-gray-100 rounded-lg p-4 text-center">
                 <ImageIcon className="h-8 w-8 text-gray-400 mx-auto mb-2" />
                 <p className="text-sm text-gray-500">Image not available</p>
               </div>
@@ -562,7 +562,7 @@ const ChatModal = ({ isOpen, onClose, roomId, otherUser, onUserStatusUpdate }) =
 
   return (
     <div className="fixed inset-0 backdrop-blur-sm bg-black/40 flex items-center justify-center z-50 p-2 sm:p-4">
-      <div className="bg-white rounded-xl shadow-2xl w-[90vw] h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-xl shadow-2xl w-full sm:w-[90vw] h-full sm:h-[90vh] flex flex-col overflow-hidden">
         <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b bg-gradient-to-r from-gray-50 to-gray-100 rounded-t-xl flex-shrink-0">
           <div className="flex items-center space-x-3 min-w-0 flex-1">
             <div className="relative flex-shrink-0">

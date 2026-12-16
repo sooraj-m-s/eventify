@@ -35,7 +35,7 @@ const ConfirmationModal = ({ isOpen, onClose, onConfirm, user, action, loading }
           {action === "Unblock" && " This will restore their access to the platform."}
         </p>
         
-        <div className="flex justify-end space-x-3">
+        <div className="flex flex-wrap justify-end gap-3">
           <button
             onClick={onClose}
             disabled={loading}
@@ -197,11 +197,11 @@ const UserManagement = () => {
     <div className="min-h-screen bg-[#f5f0e8] flex flex-col">
       <AdminHeader />
 
-      <div className="flex flex-1 pt-16">
+      <div className="flex flex-col md:flex-row flex-1 pt-16">
         <Sidebar />
 
-        <div className="flex-1 p-6">
-          <div className="flex justify-between items-center mb-6">
+        <div className="flex-1 min-w-0 p-4 md:p-6">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
             <h1 className="text-2xl font-semibold">User Management</h1>
 
             {/* Organizer Requests Button */}
@@ -221,7 +221,7 @@ const UserManagement = () => {
 
           <div className="bg-white rounded-md shadow-sm">
             {/* Tabs and Search */}
-            <div className="flex justify-between items-center p-4 border-b">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 p-4 border-b">
               <div className="flex space-x-1">
                 <button
                   className={`px-6 py-2 rounded-md ${
@@ -247,7 +247,7 @@ const UserManagement = () => {
                   placeholder={`Search ${activeTab}`}
                   value={inputValue}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="pl-10 pr-4 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-gray-400 w-64"
+                  className="pl-10 pr-4 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-gray-400 w-full sm:w-64"
                 />
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               </form>

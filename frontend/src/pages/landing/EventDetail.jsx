@@ -223,7 +223,7 @@ const EventDetail = () => {
                   <p className="font-medium flex items-center">
                     <span className="mr-2">{host.phone_number}</span>
                   </p>
-                  <p className="text-sm text-gray-500">{host.email}</p>
+                  <p className="text-sm text-gray-500 break-all">{host.email}</p>
                 </div>
               </div>
             </div>

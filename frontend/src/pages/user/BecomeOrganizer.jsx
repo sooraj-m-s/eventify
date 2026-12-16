@@ -553,7 +553,7 @@ const BecomeOrganizer = () => {
       <ProfileSidebar />
 
       {/* Main Content */}
-      <div className="flex-1 p-6">
+      <div className="flex-1 min-w-0 p-4 md:p-6">
         <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-sm overflow-hidden">
           <div className="p-6 border-b">
             <h1 className="text-2xl font-semibold">

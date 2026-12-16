@@ -121,14 +121,14 @@ const CouponManagement = () => {
   }
 
   return (
-    <div className="flex pt-16 min-h-screen bg-gray-50">
+    <div className="flex flex-col md:flex-row pt-16 min-h-screen bg-gray-50">
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main Content */}
-      <div className="flex-1 p-6 space-y-6">
-        <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold text-gray-900">Coupon Management</h1>
+      <div className="flex-1 min-w-0 p-4 md:p-6 space-y-6">
+        <div className="flex flex-wrap justify-between items-center gap-3">
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Coupon Management</h1>
           <button
             onClick={() => setShowCreateModal(true)}
             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
@@ -141,9 +141,9 @@ const CouponManagement = () => {
         </div>
 
         <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          <div className="p-6 border-b border-gray-200">
+          <div className="p-4 md:p-6 border-b border-gray-200">
             <h2 className="text-xl font-semibold text-gray-900 mb-4">All Coupons</h2>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="relative max-w-sm">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <svg className="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -167,7 +167,7 @@ const CouponManagement = () => {
             </div>
           </div>
 
-          <div className="p-6">
+          <div className="p-2 md:p-6">
             {loading ? (
               <LoadingSpinner />
             ) : (
@@ -258,7 +258,7 @@ const CouponManagement = () => {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                  <div className="flex items-center justify-between mt-6 pt-6 border-t border-gray-200">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mt-6 pt-6 border-t border-gray-200">
                     <div className="text-sm text-gray-500">
                       Showing {(currentPage - 1) * 10 + 1} to {Math.min(currentPage * 10, totalCount)} of {totalCount}{" "}
                       results

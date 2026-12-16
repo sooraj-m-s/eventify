@@ -121,7 +121,7 @@ const EventDetailModal = ({ event, isOpen, onClose, onStatusChange }) => {
 
               {/* Approval/Rejection buttons */}
               {!event.status && !event.statusUpdated && (
-                <div className="flex space-x-4 mt-6">
+                <div className="flex flex-wrap gap-4 mt-6">
                   <button
                     onClick={() => {
                       onStatusChange(event.id, "approved")

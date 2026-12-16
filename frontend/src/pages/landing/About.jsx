@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import { Calendar, Users, Globe, Zap, Shield, Heart, Github, ArrowRight, Star, Code, Linkedin, UserCheck } from "lucide-react"
+import { Calendar, Users, Globe, Zap, Shield, Heart, ArrowRight, Star, Code, UserCheck } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import axiosInstance from "@/utils/axiosInstance"
 
@@ -175,44 +175,6 @@ const About = () => {
                 <p className="text-sm text-gray-600">{tech.description}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Developer Section - UPDATED */}
-      <div className="bg-gradient-to-r from-gray-900 to-blue-900 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">Meet the Developer</h2>
-          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 max-w-2xl mx-auto">
-            <div className="w-32 h-32 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full mx-auto mb-6 flex items-center justify-center">
-              <span className="text-white text-4xl font-bold">SM</span>
-            </div>
-            <h3 className="text-2xl font-bold text-white mb-2">Sooraj M S</h3>
-            <p className="text-blue-200 mb-4">Full Stack Developer & Tech Enthusiast</p>
-            <p className="text-gray-300 leading-relaxed mb-6">
-              Passionate about creating meaningful digital experiences that bring the tech community together. 
-              With expertise in modern web technologies, I built Eventify to solve real problems in event management.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a 
-                href="https://github.com/sooraj-m-s"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center px-6 py-3 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
-              >
-                <Github className="h-5 w-5 mr-2" />
-                GitHub Profile
-              </a>
-              <a 
-                href="https://www.linkedin.com/in/sooraj-m-s/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
-              >
-                <Linkedin className="h-5 w-5 mr-2" />
-                LinkedIn Profile
-              </a>
-            </div>
           </div>
         </div>
       </div>

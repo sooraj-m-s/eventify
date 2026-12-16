@@ -137,7 +137,7 @@ const CreateCouponModal = ({ isOpen, onClose, onSuccess }) => {
 
   return (
     <div className="fixed inset-0 backdrop-blur-sm bg-black/30 bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-lg max-w-md w-full mx-4 p-4 sm:p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold text-gray-900">Create New Coupon</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
@@ -187,7 +187,7 @@ const CreateCouponModal = ({ isOpen, onClose, onSuccess }) => {
             {errors.organizer && <p className="text-sm text-red-500 mt-1">{errors.organizer}</p>}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="discount_amount" className="block text-sm font-medium text-gray-700 mb-1">
                 Discount Amount *
@@ -221,7 +221,7 @@ const CreateCouponModal = ({ isOpen, onClose, onSuccess }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="valid_from" className="block text-sm font-medium text-gray-700 mb-1">
                 Valid From *

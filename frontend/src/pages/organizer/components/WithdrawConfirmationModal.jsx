@@ -49,7 +49,7 @@ const WithdrawConfirmationModal = ({ isOpen, onClose, walletBalance, onConfirm, 
         </div>
 
         {/* Footer Buttons */}
-        <div className="flex gap-3 justify-end">
+        <div className="flex flex-wrap gap-3 justify-end">
           <button
             onClick={onClose}
             disabled={isLoading}
