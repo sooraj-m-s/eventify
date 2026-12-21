@@ -5,7 +5,7 @@ Eventify is a comprehensive event management platform with integrated real-time 
 [![Repo](https://img.shields.io/badge/repo-eventify-181717?logo=github)](https://github.com/sooraj-m-s/eventify)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![Django REST Framework](https://img.shields.io/badge/DRF-API-092E20?logo=django&logoColor=white)
-![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?logo=postgresql&logoColor=white)
 ![JWT](https://img.shields.io/badge/JWT-secure-000000?logo=jsonwebtokens&logoColor=white)
 ![Celery](https://img.shields.io/badge/Celery-Distributed-37814A?logo=celery&logoColor=white)
@@ -56,6 +56,14 @@ Eventify is a comprehensive event management platform with integrated real-time 
 - Supports both dark and light themes (dark by default)
 - Switch themes anytime from the header toggle or the Settings page
 
+### Eva AI Assistant
+
+- AI chatbot available on user and organizer pages
+- Finds upcoming events by keyword, city or date and shows them as event cards
+- Shows the logged-in user's bookings and wallet balance (guests can search events only)
+- Read-only and secure: the AI can only call backend functions, scoped to the logged-in user
+- Rate limited, with automatic model selection and fallback when a model is busy
+
 ### Admin Features
 
 - User management dashboard
@@ -72,7 +80,6 @@ Eventify is a comprehensive event management platform with integrated real-time 
 - Redux Toolkit for state management
 - Tailwind CSS for styling
 - Lucide React for icons
-- Sonner for toast notifications
 
 
 ### Backend
@@ -97,9 +104,9 @@ Eventify is a comprehensive event management platform with integrated real-time 
 
 ### Prerequisites
 
-- Node.js (v16+)
+- Node.js (v18+)
 - npm
-- Python (v3.8+)
+- Python (v3.10+, 3.13 recommended)
 - PostgreSQL
 - Redis
 - Celery
@@ -110,8 +117,8 @@ Eventify is a comprehensive event management platform with integrated real-time 
 1. Clone the repository
 
 ```shellscript
-https://github.com/sooraj-m-s/eventify.git
-cd frontend/frontend
+git clone https://github.com/sooraj-m-s/eventify.git
+cd eventify/frontend
 ```
 
 
@@ -122,15 +129,14 @@ npm install
 ```
 
 
-3. Create environment file
+3. Create the environment file from the example in the project root, then fill in the `VITE_*` values
 
 ```shellscript
-cp .env.example .env
+cp ../.env.example .env
 ```
 
 
-4. Update the `.env` file with configuration
-5. Start the development server
+4. Start the development server
 
 ```shellscript
 npm run dev
@@ -163,32 +169,31 @@ pip install -r requirements.txt
 ```
 
 
-4. Set up environment variables
+4. Create the environment file from the example in the project root, then fill in the backend values (database, Redis, Stripe, Cloudinary, email, and `CHAT_API_KEY` for the Eva AI assistant)
 
 ```shellscript
-cp .env.example .env
+cp ../.env.example .env
 ```
 
 
-5. Update the `.env` file with database and Redis configuration
-6. Run migrations
+5. Run migrations
 
 ```shellscript
 python manage.py migrate
 ```
 
 
-7. Start the development server
+6. Start the development server
 
 ```shellscript
 python manage.py runserver
 ```
 
 
-8. In a separate terminal, start the Daphne server for WebSocket support
+7. In a separate terminal, start the Daphne server for WebSocket support
 
 ```shellscript
-daphne -b 0.0.0.0 -p 8001 project.asgi:application
+daphne -b 0.0.0.0 -p 8001 eventify.asgi:application
 ```
 
 
@@ -197,8 +202,8 @@ daphne -b 0.0.0.0 -p 8001 project.asgi:application
 In separate terminals, run:
 
 ```shell
-celery -A project worker -l info
-celery -A project beat -l info
+celery -A eventify worker -l info
+celery -A eventify beat -l info
 ```
 
 

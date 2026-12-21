@@ -22,6 +22,7 @@ import OrganizerListing from '@/pages/landing/OrganizerListing'
 import About from '@/pages/landing/About'
 import Contact from '@/pages/landing/Contact'
 import Settings from '@/pages/user/Settings'
+import ChatbotWidget from '@/components/chatbot/ChatbotWidget'
 
 
 const UserRoutes = () => {
@@ -59,6 +60,7 @@ const UserRoutes = () => {
                 </Routes>
             </div>
             <Footer />
+            <ChatbotWidget />
         </>
     )
 }

@@ -10,6 +10,7 @@ import OrganizerWallet from "@/pages/organizer/OrganizerWallet"
 import OrganizerDashboard from "@/pages/organizer/OrganizerDashboard"
 import OrganizerSidebar from "@/pages/organizer/components/OrganizerSidebar"
 import Settings from "@/pages/user/Settings"
+import ChatbotWidget from "@/components/chatbot/ChatbotWidget"
 
 
 const OrganizerRoutes = () => {
@@ -28,6 +29,7 @@ const OrganizerRoutes = () => {
                 </Routes>
             </div>
             <Footer />
+            <ChatbotWidget />
 
         </>
     )

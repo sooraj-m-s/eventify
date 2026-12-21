@@ -14,5 +14,6 @@ urlpatterns = [
     path('chat/', include('chat.urls')),
     path('coupon/', include('coupon.urls')),
     path('reviews/', include('reviews.urls')),
+    path('chatbot/', include('chatbot.urls')),
 ]
 

@@ -38,7 +38,9 @@ INSTALLED_APPS = [
     'chat.apps.ChatConfig',
     'coupon.apps.CouponConfig',
     'reviews.apps.ReviewsConfig',
+    'chatbot.apps.ChatbotConfig',
 ]
+
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",

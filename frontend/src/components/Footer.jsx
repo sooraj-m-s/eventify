@@ -1,5 +1,7 @@
 import { Facebook, Twitter, Linkedin, Instagram, MessageCircle } from "lucide-react"
 import LogoSvg from "../assets/logo/logo-svg.svg"
+import { EVA_OPEN_EVENT } from "./chatbot/ChatbotWidget"
+
 
 const columns = [
   {
@@ -95,7 +97,11 @@ const Footer = () => {
           <div className="col-span-2 space-y-4 sm:col-span-3 lg:col-span-1">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white dark:text-white">Newsletter</h3>
             <p className="text-sm text-gray-400 dark:text-gray-400">Subscribe To Get Latest Media Updates</p>
-            <button className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(14,165,233,0.35)] transition-colors hover:bg-sky-400">
+            <button
+              type="button"
+              data-eva-open=""
+              onClick={() => window.dispatchEvent(new Event(EVA_OPEN_EVENT))}
+              className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(14,165,233,0.35)] transition-colors hover:bg-sky-400">
               <MessageCircle className="h-4 w-4" />
               Live Chat
             </button>
