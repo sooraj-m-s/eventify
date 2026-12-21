@@ -15,6 +15,7 @@ import Spinner from "@/components/ui/Spinner"
 const Register = () => {
   const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const loading = useSelector((state) => state.auth.loading)
   const [formData, setFormData] = useState({
     full_name: '',
@@ -183,7 +184,7 @@ const Register = () => {
             <label className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
             <div className="relative">
               <input
-                type={showPassword ? 'text' : 'password'}
+                type={showConfirmPassword ? 'text' : 'password'}
                 name="confirm_password"
                 value={formData.confirm_password}
                 onChange={handleChange}
@@ -191,10 +192,11 @@ const Register = () => {
               />
               <button
                 type="button"
-                onClick={togglePasswordVisibility}
+                onClick={() => setShowConfirmPassword((v) => !v)}
+                aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                 className="absolute inset-y-0 right-0 pr-3 flex items-center"
               >
-                {showPassword ? (
+                {showConfirmPassword ? (
                   <EyeOff className="h-5 w-5 text-gray-500" />
                 ) : (
                   <Eye className="h-5 w-5 text-gray-500" />

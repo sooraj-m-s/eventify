@@ -59,18 +59,26 @@ class Users(AbstractBaseUser, BaseUserManager):
     def __str__(self):
         return self.email
     
+    ONLINE_TIMEOUT_SECONDS = 90
+
     def update_last_seen(self):
         self.last_seen = timezone.now()
         self.save(update_fields=['last_seen'])
-    
+
     def set_online_status(self, is_online):
         self.is_online = is_online
-        if not is_online:
-            self.last_seen = timezone.now()
+        self.last_seen = timezone.now()
         self.save(update_fields=['is_online', 'last_seen'])
-    
+
+    @property
+    def is_currently_online(self):
+        """Online flag backed by a recent heartbeat, so a stale flag can't stick."""
+        if not self.is_online or not self.last_seen:
+            return False
+        return (timezone.now() - self.last_seen).total_seconds() < self.ONLINE_TIMEOUT_SECONDS
+
     def get_online_status(self):
-        if self.is_online:
+        if self.is_currently_online:
             return "online"
         
         now = timezone.now()

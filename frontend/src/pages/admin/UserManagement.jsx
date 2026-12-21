@@ -9,6 +9,25 @@ import LoadingSpinner from "./components/LoadingSpinner"
 
 
 import Spinner from "@/components/ui/Spinner"
+
+// Profile picture, or the user's initial when there is no picture (or it fails to load).
+const UserAvatar = ({ src, name }) => {
+  const [failed, setFailed] = useState(false)
+  const showImage = src && !failed
+
+  return (
+    <div className="h-10 w-10 rounded-full flex items-center justify-center overflow-hidden bg-sky-100 dark:bg-sky-500/15">
+      {showImage ? (
+        <img src={src} alt={name || "User"} className="h-full w-full object-cover" onError={() => setFailed(true)} />
+      ) : (
+        <span className="text-sm font-semibold uppercase text-sky-600 dark:text-sky-300">
+          {name?.trim()?.charAt(0) || "U"}
+        </span>
+      )}
+    </div>
+  )
+}
+
 // Confirmation Modal Component
 const ConfirmationModal = ({ isOpen, onClose, onConfirm, user, action, loading }) => {
   if (!isOpen) return null
@@ -296,17 +315,7 @@ const UserManagement = () => {
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{user.email}</td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{user.mobile}</td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="h-10 w-10 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
-                            {user.profile_image ? (
-                              <img
-                                src={user.profile_image || "/placeholder.svg"}
-                                alt={user.full_name}
-                                className="h-full w-full object-cover"
-                              />
-                            ) : (
-                              <span className="text-gray-500 text-xs">No Image</span>
-                            )}
-                          </div>
+                          <UserAvatar src={user.profile_image} name={user.full_name} />
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <button

@@ -4,21 +4,22 @@ from .models import ChatRoom, Message
 
 
 class ChatUserSerializer(serializers.ModelSerializer):
+    is_online = serializers.BooleanField(source='is_currently_online', read_only=True)
     online_status = serializers.SerializerMethodField()
     last_seen_display = serializers.SerializerMethodField()
-    
+
     class Meta:
         model = Users
         fields = [
             'user_id', 'full_name', 'email', 'profile_image', 'role',
             'is_online', 'last_seen', 'online_status', 'last_seen_display'
         ]
-    
+
     def get_online_status(self, obj):
         return obj.get_online_status()
-    
+
     def get_last_seen_display(self, obj):
-        if obj.is_online:
+        if obj.is_currently_online:
             return "Online"
         
         status = obj.get_online_status()
@@ -77,7 +78,7 @@ class ChatRoomSerializer(serializers.ModelSerializer):
             return {'is_online': False, 'last_seen': None, 'status_text': 'Unknown'}
         
         return {
-            'is_online': other_user.is_online,
+            'is_online': other_user.is_currently_online,
             'last_seen': other_user.last_seen.isoformat() if other_user.last_seen else None,
             'status_text': other_user.get_online_status()
         }

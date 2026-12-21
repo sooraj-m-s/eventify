@@ -85,15 +85,38 @@ const OtpModal = () => {
     return `${mins}:${secs < 10 ? "0" : ""}${secs}`
   }
 
-  const handleChange = (index, value) => {
-    if (isNaN(value)) return;
+  // Spread digits across the boxes starting at `index` (used for paste and phone autofill).
+  const fillDigits = (index, digits) => {
     const newOtp = [...otp];
-    newOtp[index] = value;
+    let pos = index;
+    for (const d of digits) {
+      if (pos > 5) break;
+      newOtp[pos++] = d;
+    }
+    setOtp(newOtp);
+    inputRefs.current[Math.min(pos, 5)]?.focus();
+  };
+
+  const handleChange = (index, value) => {
+    const digits = value.replace(/\D/g, "");
+    if (value && !digits) return; // ignore letters/symbols
+    if (digits.length > 1) return fillDigits(index, digits); // e.g. SMS/email autofill
+
+    const newOtp = [...otp];
+    newOtp[index] = digits;
     setOtp(newOtp);
 
-    if (value && index < 5) {
+    if (digits && index < 5) {
       inputRefs.current[index + 1].focus();
     }
+  };
+
+  const handlePaste = (index, e) => {
+    const digits = e.clipboardData.getData("text").replace(/\D/g, "");
+    if (!digits) return;
+    e.preventDefault();
+    // A full code always fills from the first box, wherever the cursor is.
+    fillDigits(digits.length >= 6 ? 0 : index, digits.slice(0, 6));
   };
 
   const handleKeyDown = (index, e) => {
@@ -192,9 +215,13 @@ const OtpModal = () => {
             <input
               key={index}
               type="text"
-              maxLength="1"
+              inputMode="numeric"
+              autoComplete={index === 0 ? "one-time-code" : "off"}
+              maxLength={index === 0 ? 6 : 1}
               value={digit}
               onChange={(e) => handleChange(index, e.target.value)}
+              onPaste={(e) => handlePaste(index, e)}
+              onFocus={(e) => e.target.select()}
               onKeyDown={(e) => handleKeyDown(index, e)}
               ref={(el) => (inputRefs.current[index] = el)}
               className="w-12 h-12 text-center text-2xl border border-gray-300 rounded-md focus:outline-none focus:border-blue-500"

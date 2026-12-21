@@ -13,6 +13,7 @@ const CompleteRegistration = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const userData = location.state || {};
@@ -195,7 +196,7 @@ const CompleteRegistration = () => {
           <div className="relative">
             <label className="block text-sm font-medium text-gray-700">Confirm Password</label>
             <input
-              type={showPassword ? 'text' : 'password'}
+              type={showConfirmPassword ? 'text' : 'password'}
               name="confirm_password"
               value={formData.confirm_password}
               onChange={handleChange}
@@ -206,10 +207,11 @@ const CompleteRegistration = () => {
             />
             <button
               type="button"
-              onClick={togglePasswordVisibility}
+              onClick={() => setShowConfirmPassword((v) => !v)}
+              aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
               className="absolute inset-y-0 right-0 pr-3 flex items-center top-6"
             >
-              {showPassword ? (
+              {showConfirmPassword ? (
                 <AiFillEyeInvisible className="h-5 w-5 text-gray-500" />
               ) : (
                 <AiFillEye className="h-5 w-5 text-gray-500" />
