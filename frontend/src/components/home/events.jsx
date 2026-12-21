@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom"
 import defaultEvent from "../../assets/images/default-event.avif"
 import EventCard from "@/components/EventCard"
 import SectionHeading from "./SectionHeading"
+import { EventsSkeleton } from "./SectionSkeletons"
 
 
 const Events = () => {
@@ -47,18 +48,7 @@ const Events = () => {
     navigate(`/event_detail/${eventId}`)
   }
 
-  if (loading) {
-    return (
-      <div className="my-12">
-        <SectionHeading eyebrow="Upcoming" title="You might like" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-80 animate-pulse rounded-2xl bg-gray-200 dark:bg-white/5"></div>
-          ))}
-        </div>
-      </div>
-    )
-  }
+  if (loading) return <EventsSkeleton />
 
   if (error) {
     return (

@@ -4,6 +4,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { useNavigate } from "react-router-dom"
 import defaultEvent from "../../assets/images/default-event.avif"
 import SectionHeading from "./SectionHeading"
+import { CategoriesSkeleton } from "./SectionSkeletons"
 
 
 const Categories = () => {
@@ -31,18 +32,7 @@ const Categories = () => {
     fetchCategories()
   }, [])
 
-  if (loading) {
-    return (
-      <div className="my-12">
-        <SectionHeading eyebrow="Explore" title="Browse By Category" />
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-40 animate-pulse rounded-2xl bg-gray-200 dark:bg-white/5"></div>
-          ))}
-        </div>
-      </div>
-    )
-  }
+  if (loading) return <CategoriesSkeleton />
 
   if (error) {
     return (

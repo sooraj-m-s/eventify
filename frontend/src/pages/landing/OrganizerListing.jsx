@@ -4,7 +4,7 @@ import { Search, Users, ChevronLeft, ChevronRight, Eye, X } from "lucide-react"
 import OrganizerDetailModal from "./OrganizerDetailModal"
 import { getOrganizerDetails, getOrganizers } from "@/api/user"
 import defaultUser from "../../assets/images/default-user.png"
-import PageLoader from "@/components/ui/PageLoader"
+import { SkeletonBar } from "@/components/home/SectionSkeletons"
 
 
 import Spinner from "@/components/ui/Spinner"
@@ -158,7 +158,19 @@ const OrganizerListing = () => {
 
       {/* Loading State */}
       {loading && (
-        <PageLoader title="Loading organizers…" subtitle="Fetching event organizers, please wait…" />
+        <div role="status" aria-label="Loading organizers" className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="bg-white rounded-lg overflow-hidden shadow-md">
+              <div className="flex flex-col items-center p-6">
+                <SkeletonBar className="mb-4 h-20 w-20 rounded-full" />
+                <SkeletonBar className="mb-3 h-5 w-32 rounded-full" />
+                <SkeletonBar className="mb-5 h-4 w-28 rounded-full" />
+                <SkeletonBar className="h-10 w-full rounded-lg" />
+              </div>
+            </div>
+          ))}
+          <span className="sr-only">Loading organizers</span>
+        </div>
       )}
 
       {/* Error State */}

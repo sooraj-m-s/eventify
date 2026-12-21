@@ -4,6 +4,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import defaultUser from "../../assets/images/default-user.png"
 import { useNavigate } from "react-router-dom"
 import SectionHeading from "./SectionHeading"
+import { OrganizersSkeleton } from "./SectionSkeletons"
 
 
 const Organizers = () => {
@@ -30,18 +31,7 @@ const Organizers = () => {
     fetchOrganizers()
   }, [])
 
-  if (loading) {
-    return (
-      <div className="my-16">
-        <SectionHeading eyebrow="Community" title="Our Organizers" />
-        <div className="flex gap-4 overflow-hidden px-8">
-          {[...Array(5)].map((_, i) => (
-            <div key={i} className="min-w-[200px] h-64 animate-pulse rounded-2xl bg-gray-200 dark:bg-white/5"></div>
-          ))}
-        </div>
-      </div>
-    )
-  }
+  if (loading) return <OrganizersSkeleton />
 
   if (error) {
     return (

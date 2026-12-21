@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react"
 
 // Shared heading for the home page sections: eyebrow, title, optional "View all".
-const SectionHeading = ({ eyebrow, title, subtitle, actionLabel, onAction }) => (
+// actionSlot: optional element shown in place of the "View all" button (e.g. a loading placeholder).
+const SectionHeading = ({ eyebrow, title, subtitle, actionLabel, onAction, actionSlot }) => (
   <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-8">
     <div className="min-w-0">
       {eyebrow && (
@@ -19,6 +20,7 @@ const SectionHeading = ({ eyebrow, title, subtitle, actionLabel, onAction }) => 
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </button>
     )}
+    {!actionLabel && actionSlot}
   </div>
 )
 

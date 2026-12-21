@@ -4,7 +4,7 @@ import DatePicker from "react-datepicker"
 import "react-datepicker/dist/react-datepicker.css"
 import { Search, Filter, ChevronLeft, ChevronRight, Calendar, IndianRupee, X, SlidersHorizontal } from "lucide-react"
 import axiosInstance from "../../utils/axiosInstance"
-import PageLoader from "@/components/ui/PageLoader"
+import { EventCardSkeleton, SkeletonBar } from "@/components/home/SectionSkeletons"
 
 
 import Spinner from "@/components/ui/Spinner"
@@ -442,7 +442,17 @@ const AdvancedSearchEvents = () => {
 
       {/* Loading State */}
       {loading && (
-        <PageLoader title="Loading events…" subtitle="Finding the best events for you, please wait…" />
+        <div role="status" aria-label="Loading events">
+          <div className="mb-6 flex items-center justify-between">
+            <SkeletonBar className="h-4 w-40 rounded-full" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {Array.from({ length: 8 }).map((_, i) => (
+              <EventCardSkeleton key={i} padded={false} />
+            ))}
+          </div>
+          <span className="sr-only">Loading events</span>
+        </div>
       )}
 
       {/* Error State */}
