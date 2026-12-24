@@ -12,6 +12,7 @@ ALLOWED_HOSTS = config('ALLOWED_HOSTS', cast=Csv())
 
 # Application definition
 INSTALLED_APPS = [
+    'daphne',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -24,7 +25,8 @@ INSTALLED_APPS = [
     'django_celery_results',
     'django_celery_beat',
     'rest_framework_simplejwt.token_blacklist',
-    
+
+    # Local apps
     'homepage.apps.HomepageConfig',
     'users.apps.UsersConfig',
     'admin.apps.AdminConfig',
