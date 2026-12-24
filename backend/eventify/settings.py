@@ -71,6 +71,7 @@ REST_FRAMEWORK = {
         'anon': '100/hour',
         'user': '12000/hour',
     },
+    'NUM_PROXIES': config('NUM_PROXIES', default=3, cast=int),
 }
 
 SIMPLE_JWT = {
