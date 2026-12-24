@@ -189,12 +189,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-
-7. In a separate terminal, start the Daphne server for WebSocket support
-
-```shellscript
-daphne -b 0.0.0.0 -p 8001 eventify.asgi:application
-```
+This serves both the API and WebSockets (chat, notifications) on port 8000, because `daphne` is listed first in `INSTALLED_APPS`. No separate Daphne process is needed.
 
 
 ### Start Celery Worker and Beat Scheduler
