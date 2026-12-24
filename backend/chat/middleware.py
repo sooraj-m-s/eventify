@@ -6,6 +6,7 @@ from channels.db import database_sync_to_async
 from urllib.parse import parse_qs
 import jwt
 from django.conf import settings
+from users.token_denylist import is_access_token_denied
 
 
 class UserActivityMiddleware:
@@ -61,7 +62,9 @@ class JWTAuthMiddleware(BaseMiddleware):
 
         try:
             payload = jwt.decode(token, settings.SECRET_KEY, algorithms=['HS256'])
-            
+            if payload.get('token_type') != 'access' or is_access_token_denied(payload.get('jti')):
+                return AnonymousUser()  # refresh token, or access token revoked at logout
+
             user_id = payload.get('user_id')
             if not user_id:
                 return AnonymousUser()

@@ -8,7 +8,8 @@ from django.contrib.auth.hashers import make_password
 from django.core.mail import send_mail
 from django.utils.html import strip_tags
 from django.utils import timezone
-from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.tokens import RefreshToken, UntypedToken
+from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from rest_framework_simplejwt.exceptions import TokenError as SimpleJWTTokenError, ExpiredTokenError
 from django.core.cache import cache
 from django.core import signing
@@ -25,6 +26,7 @@ from .serializers import (
     ChangePasswordSerializer
 )
 from .models import Users
+from .token_denylist import deny_access_token
 
 
 logger = logging.getLogger(__name__)
@@ -386,11 +388,15 @@ class LogoutView(APIView):
                     token = RefreshToken(refresh_token)
                     token.blacklist()
                 except ExpiredTokenError:
-                    print("Token already expired — skipping blacklist.")
+                    logger.warning("Attempted to blacklist an expired refresh token during logout.")
                 except SimpleJWTTokenError as e:
-                    print("Other token error:", e)
+                    logger.error(f"JWT token error during logout: {str(e)}")
+
+            if request.auth is not None:
+                try:
+                    deny_access_token(request.auth)
                 except Exception as e:
-                    print("Unexpected logout error:", e)
+                    logger.error(f"Could not revoke access token on logout: {str(e)}")
 
             response = Response({"detail": "Successfully logged out."}, status=status.HTTP_200_OK)
             response.set_cookie(key='access_token', value='', httponly=True, secure=True, samesite='None')
@@ -405,18 +411,34 @@ class LogoutView(APIView):
 @permission_classes([AllowAny])
 class RefreshTokenView(APIView):
     authentication_classes = []
+    REUSE_GRACE_SECONDS = 45
 
     def post(self, request):
         refresh_token = request.COOKIES.get('refresh_token')
-        
+
         if not refresh_token:
             return Response({'detail': 'Refresh token not found'}, status=status.HTTP_401_UNAUTHORIZED)
-            
+
         try:
-            token = RefreshToken(refresh_token)
+            payload = UntypedToken(refresh_token).payload
+            if payload.get('token_type') != 'refresh' or not payload.get('jti'):
+                raise SimpleJWTTokenError('Not a refresh token')
+            cache_key = f"jwt_rotated:{payload['jti']}"
+
+            with cache.lock(f"{cache_key}:lock", timeout=10, blocking_timeout=5):
+                tokens = cache.get(cache_key)
+                if not tokens:
+                    serializer = TokenRefreshSerializer(data={'refresh': refresh_token})
+                    serializer.is_valid(raise_exception=True)  # rejects blacklisted/expired tokens
+                    tokens = {
+                        'access': serializer.validated_data['access'],
+                        'refresh': serializer.validated_data.get('refresh', refresh_token),
+                    }
+                    cache.set(cache_key, tokens, timeout=self.REUSE_GRACE_SECONDS)
+
             response = Response({'detail': 'Token refreshed successfully'}, status=status.HTTP_200_OK)
-            response.set_cookie(key='access_token', value=str(token.access_token), httponly=True, secure=True, samesite='None')
-            response.set_cookie(key='refresh_token', value=str(token), httponly=True, secure=True, samesite='None')
+            response.set_cookie(key='access_token', value=tokens['access'], httponly=True, secure=True, samesite='None')
+            response.set_cookie(key='refresh_token', value=tokens['refresh'], httponly=True, secure=True, samesite='None')
 
             return response
         except Exception as e:
